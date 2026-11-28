@@ -157,7 +157,7 @@ a{color:inherit}a:hover{color:inherit}
 .ing-left{grid-column:1/-1}
 .ing-spec{grid-column:1/-1;position:relative;margin-top:64px;aspect-ratio:1/1;max-width:520px;width:100%;justify-self:center}
 .ring{position:absolute;inset:0;width:100%;height:100%}
-.spin{transform-origin:50% 50%;animation:spin 80s linear infinite}
+.spin{transform-origin:50% 50%;animation:spin 140s linear infinite}
 .ring-in{position:absolute;inset:16%;border-radius:50%;border:1px solid rgba(210,181,127,.35);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(210,181,127,.08),rgba(210,181,127,0) 70%)}
 .ing-list{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid rgba(244,239,230,.16)}
 .ing-row{display:grid;grid-template-columns:44px 1fr;column-gap:12px;row-gap:6px;padding:24px 0;border-bottom:1px solid rgba(244,239,230,.16);transition:padding .9s var(--ease),background-color .9s var(--ease)}
@@ -306,7 +306,65 @@ a{color:inherit}a:hover{color:inherit}
 .ft-cols{grid-column:8/13;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
 .ft-big{font-size:clamp(160px,19vw,300px);margin-top:140px}
 }
-@media (prefers-reduced-motion:reduce){.au *,.au *::before,.au *::after{animation:none!important;transition:none!important}}
+
+/* === UI/UX Pro Max pass === */
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.au a,.au button,.au [role=button]{cursor:pointer}
+.au :focus-visible{outline:1px solid #B08D57;outline-offset:4px}
+.au .btn:focus-visible,.au .circ:focus-visible{outline-offset:6px}
+.prog{position:fixed;top:0;right:0;left:0;height:2px;z-index:60;background:#B08D57;transform:scaleX(0);transform-origin:right;pointer-events:none}
+@supports (animation-timeline: scroll()){.prog{animation:progA linear both;animation-timeline:scroll(root)}}
+@keyframes progA{to{transform:scaleX(1)}}
+.hd{position:fixed;transition:background-color .6s var(--ease),color .6s var(--ease),transform .6s var(--ease),backdrop-filter .6s}
+.hd.solid{background:rgba(244,239,230,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#382820}
+.hd.solid .hd-row{border-bottom-color:rgba(56,40,32,.12)}
+.hd.hide{transform:translateY(-100%)}
+.cart-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid currentColor;border-radius:50%;font-family:var(--latin);font-size:13px;line-height:1;transition:transform .5s var(--ease),background-color .5s var(--ease)}
+.cart-n.bump{transform:scale(1.5)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.band::after,.ft::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ft{position:relative}
+/* mobile menu */
+.mnav{position:fixed;inset:0;z-index:70;background:#382820;color:#F4EFE6;display:flex;flex-direction:column;padding:0 20px 32px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .9s var(--ease),visibility 0s .9s}
+.mnav.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .9s var(--ease)}
+.mnav-top{display:flex;align-items:center;justify-content:space-between;height:72px;border-bottom:1px solid rgba(244,239,230,.14)}
+.mnav-links{display:flex;flex-direction:column;margin-top:40px}
+.mnav-links a{font-family:var(--serif);font-weight:300;font-size:44px;line-height:1.1;padding:12px 0;border-bottom:1px solid rgba(244,239,230,.1);display:flex;justify-content:space-between;align-items:baseline}
+.mnav-links a span{font-family:var(--latin);font-size:15px;color:#D2B57F}
+.mnav-foot{margin-top:auto;font-size:14px;color:rgba(244,239,230,.65);display:flex;justify-content:space-between}
+@media (min-width:900px){.mnav{display:none}}
+/* add-to-cart feedback */
+.pc-add.added{opacity:1!important;transform:none!important;color:#8E6C3E}
+.toast{position:fixed;bottom:24px;left:50%;z-index:80;transform:translate(-50%,24px);opacity:0;background:#382820;color:#F4EFE6;padding:14px 24px;font-size:15px;display:flex;gap:12px;align-items:center;transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast i{width:6px;height:6px;border-radius:50%;background:#D2B57F}
+/* newsletter: visible label + feedback */
+.ft-form{flex-wrap:wrap;position:relative}
+.ft-form label{position:static;width:100%;height:auto;overflow:visible;clip:auto;font-size:13px;letter-spacing:.06em;color:rgba(244,239,230,.68);margin-bottom:-6px}
+.ft-msg{min-height:24px;font-size:14px;color:#D2B57F;margin-top:10px}
+/* final CTA */
+.cta{position:relative;background:#E9DFCF;overflow:hidden;padding-block:96px 0}
+.cta-in{display:flex;flex-direction:column;gap:28px;position:relative;z-index:2}
+.cta-h{font-family:var(--serif);font-weight:300;font-size:48px;line-height:1.02;margin:0;white-space:pre-line;letter-spacing:-.01em}
+.cta-p{font-size:17px;line-height:1.75;color:#4f3f35;font-weight:300;max-width:440px}
+.cta-row{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}
+.cta-art{position:relative;height:380px;margin-top:48px}
+.cta-art .floor{height:30%;background:linear-gradient(180deg,#d8cab3,#cdbda4)}
+.cta-art .pw{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:2em;font-size:6px}
+@media (min-width:900px){
+.cta{padding-block:0}
+.cta .g{align-items:center}
+.cta-in{grid-column:1/6;padding-block:150px}
+.cta-art{grid-column:7/13;height:640px;margin:0}
+.cta-art .pw{font-size:11px}
+.cta-h{font-size:92px}
+}
+/* readability: body text never below 16px */
+.pc-d,.ing-desc,.q-p,.ft-p{font-size:16px}
+.au button:disabled{cursor:default}
+
+@media (prefers-reduced-motion:reduce){.au *,.au *::before,.au *::after{animation:none!important;transition:none!important}.prog{display:none}}
 </style>
 <style>
 .io-hide{opacity:0;transform:translateY(42px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
@@ -316,9 +374,11 @@ a{color:inherit}a:hover{color:inherit}
 </head>
 <body>
 <div class="au" dir="rtl">
+<div class="prog" aria-hidden="true"></div>
+<a class="ln" href="#main" style="position:absolute;top:-100px;right:16px;z-index:90" onfocus="this.style.top='8px'" onblur="this.style.top='-100px'">דילוג לתוכן</a>
 
 <!-- HEADER -->
-<header class="hd">
+<header class="hd" id="hd">
 <div class="wrap">
 <div class="hd-row">
 <nav class="hd-nav" aria-label="ניווט ראשי">
@@ -327,17 +387,28 @@ a{color:inherit}a:hover{color:inherit}
 <a class="ln" href="#ingredients">רכיבים</a>
 <a class="ln" href="#story">הסטודיו</a>
 </nav>
-<button class="hd-menu ln" type="button" aria-label="פתיחת תפריט">תפריט</button>
+<button class="hd-menu ln" type="button" id="menu-open" aria-expanded="false" aria-controls="mnav">תפריט</button>
 <a class="wm" href="#top" aria-label="AURÈLE — עמוד הבית">AURÈLE</a>
 <div class="hd-end">
 <button class="icon-b hd-search" type="button" aria-label="חיפוש"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg></button>
-<a class="ln" href="#cart">סל (0)</a>
+<a class="ln" href="#cart" aria-label="סל קניות">סל <span class="cart-n" id="cart-n">0</span></a>
 </div>
 </div>
 </div>
 </header>
 
 <!-- HERO -->
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="תפריט">
+<div class="mnav-top"><button class="ln" type="button" id="menu-close">סגירה</button><span class="wm">AURÈLE</span><span style="width:44px"></span></div>
+<nav class="mnav-links" aria-label="ניווט במובייל">
+<a href="#collection">קולקציה <span>01</span></a>
+<a href="#ritual">הטקס <span>02</span></a>
+<a href="#ingredients">רכיבים <span>03</span></a>
+<a href="#story">הסטודיו <span>04</span></a>
+</nav>
+<div class="mnav-foot"><span>ייעוץ אישי</span><span class="latin">Instagram</span></div>
+</div>
+<main id="main">
 <section class="hero" id="top">
 <div class="wrap">
 <div class="hero-in">
@@ -610,6 +681,34 @@ a{color:inherit}a:hover{color:inherit}
 </div>
 </section>
 
+<!-- FINAL CTA -->
+<section class="cta" aria-label="הזמנה">
+<div class="wrap">
+<div class="g">
+<div class="cta-in">
+<div class="lbl rv">06 — הטקס שלך</div>
+<h2 class="cta-h rv">הטקס שלך
+מתחיל הערב.</h2>
+<p class="cta-p rv2">שלושה צעדים, עשר דקות, ועור שמרגיש אחרת בבוקר. אפשר להתחיל מהסרום, או לבחור את הערכה המלאה.</p>
+<div class="cta-row rv2">
+<a class="btn dk" href="#collection">לבחירת הטקס <span aria-hidden="true">←</span></a>
+<a class="ln" href="#top">ייעוץ אישי חינם <span class="ar" aria-hidden="true">←</span></a>
+</div>
+</div>
+<div class="cta-art rv-clip" aria-hidden="true">
+<div class="win" style="opacity:.8"></div>
+<div class="floor" style="position:absolute;left:0;right:0;bottom:0"></div>
+<div class="pw px">
+<div class="r pump" style="font-size:.78em"><div class="p-act"><div class="p-spout"></div></div><div class="p-stem"></div><div class="p-cap"></div><div class="p-body"><div class="hl"></div><div class="p-label"><span class="t-wm">AURÈLE</span><span class="t-rule"></span><span class="t-nm">Lait Nettoyant</span></div></div><div class="gsh"></div></div>
+<div class="r dropper"><div class="d-bulb"></div><div class="d-collar"></div><div class="d-glass"><div class="hl"></div><div class="d-label"><span class="t-wm">AURÈLE</span><span class="t-rule"></span><span class="t-n">N°01</span><span class="t-nm">Sérum de Nuit</span></div></div><div class="gsh"></div></div>
+<div class="r jar" style="font-size:.6em"><div class="j-lid"></div><div class="j-body"><div class="hl"></div><div class="j-band"></div><div class="j-label"><span class="t-wm">AURÈLE</span><span class="t-rule"></span><span class="t-nm">Crème Absolue</span></div></div><div class="gsh"></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
 <!-- FOOTER -->
 <footer class="ft">
 <div class="wrap">
@@ -618,11 +717,12 @@ a{color:inherit}a:hover{color:inherit}
 <div class="lbl" style="color:rgba(244,239,230,.72)">מכתבים מהסטודיו</div>
 <h2 class="ft-h">פעם בחודש. לא יותר.</h2>
 <p class="ft-p">השקות, טקסים ומחשבות על טיפוח, ישר לתיבה שלך.</p>
-<form class="ft-form" id="ft-form">
+<form class="ft-form" id="ft-form" novalidate>
 <label for="ft-email">כתובת אימייל</label>
-<input id="ft-email" type="email" placeholder="כתובת אימייל" dir="rtl">
+<input id="ft-email" type="email" placeholder="name@example.com" dir="ltr" style="text-align:right" autocomplete="email" required>
 <button type="submit">הרשמה <span aria-hidden="true">←</span></button>
 </form>
+<p class="ft-msg" id="ft-msg" aria-live="polite"></p>
 </div>
 <div class="ft-cols">
 <div class="ft-c"><span class="ft-ct">COLLECTION</span><a href="#collection">סרומים</a><a href="#collection">קרמים</a><a href="#collection">ניקוי</a><a href="#collection">ערכות מתנה</a></div>
@@ -636,6 +736,7 @@ a{color:inherit}a:hover{color:inherit}
 <div class="ft-bottom"><span>© 2026 AURÈLE. כל הזכויות שמורות.</span><nav aria-label="משפטי"><a href="#top">תנאי שימוש</a><a href="#top">פרטיות</a><a href="#top">נגישות</a></nav></div>
 </div>
 </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toast-t"></span></div>
 
 </div>
 <script>
@@ -657,7 +758,44 @@ a{color:inherit}a:hover{color:inherit}
   }
   $('tm-next').addEventListener('click',function(){show(i+1);});
   $('tm-prev').addEventListener('click',function(){show(i-1);});
-  $('ft-form').addEventListener('submit',function(e){e.preventDefault();});
+  $('ft-form').addEventListener('submit',function(e){
+    e.preventDefault();var inp=$('ft-email'),m=$('ft-msg');
+    if(!inp.checkValidity()){m.textContent='נראה שכתובת האימייל לא מלאה. אפשר לבדוק שוב?';inp.focus();return;}
+    m.textContent='תודה. המכתב הראשון בדרך אלייך.';inp.value='';
+  });
+  /* header: solid after hero, hides on scroll down */
+  var hd=$('hd'),hero=document.querySelector('.hero'),lastY=0,ticking=false;
+  function onScroll(){
+    var y=window.scrollY,h=hero.offsetHeight-80;
+    hd.classList.toggle('solid',y>h);
+    hd.classList.toggle('hide',y>h+200&&y>lastY&&!document.body.classList.contains('menu'));
+    lastY=y;ticking=false;
+    if(!(CSS.supports&&CSS.supports('animation-timeline: scroll()'))){var p=document.querySelector('.prog'),d=document.documentElement;p.style.transform='scaleX('+(y/(d.scrollHeight-d.clientHeight))+')';}
+  }
+  window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(onScroll);ticking=true;}},{passive:true});
+  onScroll();
+  /* mobile menu */
+  var mnav=$('mnav'),openB=$('menu-open');
+  function menu(open){
+    mnav.classList.toggle('open',open);document.body.classList.toggle('menu',open);
+    openB.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';
+    if(open){$('menu-close').focus();}else{openB.focus();}
+  }
+  openB.addEventListener('click',function(){menu(true);});
+  $('menu-close').addEventListener('click',function(){menu(false);});
+  mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mnav.classList.contains('open'))menu(false);});
+  /* add to cart feedback */
+  var count=0,toastT;
+  document.querySelectorAll('.pc-add').forEach(function(b){
+    var orig=b.innerHTML,name=(b.closest('.pc').querySelector('.pc-h')||{}).textContent||'';
+    b.addEventListener('click',function(){
+      count++;var n=$('cart-n');n.textContent=count;n.classList.add('bump');setTimeout(function(){n.classList.remove('bump');},400);
+      b.classList.add('added');b.innerHTML='נוסף לסל <span aria-hidden="true">✓</span>';b.disabled=true;
+      setTimeout(function(){b.classList.remove('added');b.innerHTML=orig;b.disabled=false;},2200);
+      $('toast-t').textContent=name+' נוסף לסל';var t=$('toast');t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},2600);
+    });
+  });
   /* Fallback reveal for browsers without scroll-driven animations */
   if(!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()'))&&'IntersectionObserver' in window){
     var els=document.querySelectorAll('.rv,.rv2,.rv-clip');
