@@ -3,22 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AURÈLE — Le Rituel du Soir</title>
-<meta name="description" content="AURÈLE — טיפוח עור יוקרתי. נוסחאות מרוכזות, רכיבים נדירים וטקס לילה אחד.">
-<meta name="theme-color" content="#140e0b">
+<title>Éclat de belleza — Natural Body Care</title>
+<meta name="description" content="Éclat de belleza — חמאות גוף ופילינג בחמישה ריחות, ארוזים ביד במארז מתנה. העור שלך ראוי לקצת יוקרה.">
+<meta name="theme-color" content="#16100d">
+<meta property="og:title" content="Éclat de belleza — Natural Body Care">
+<meta property="og:description" content="חמאות גוף ופילינג בחמישה ריחות. העור שלך ראוי לקצת יוקרה.">
+<meta property="og:image" content="img/coconut.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Frank+Ruhl+Libre:wght@300;400;500&amp;display=swap">
-<link rel="preload" as="image" href="img/handdrop-1600.jpg" imagesrcset="img/handdrop-800.jpg 800w, img/handdrop-1600.jpg 1600w" imagesizes="(min-width:1000px) 65vw, 100vw">
+<link rel="preload" as="image" href="img/coconut.jpg" imagesrcset="img/coconut-sm.jpg 645w, img/coconut.jpg 1290w" imagesizes="(min-width:1000px) 44vw, 100vw">
 <style>
 :root{
-  --ink:#140e0b;--ink2:#1d1511;--brown:#382820;--cream:#F4EFE6;--sand:#ECE4D6;
-  --gold:#D2B57F;--gold-d:#8E6C3E;--mute:rgba(244,239,230,.72);--line:rgba(244,239,230,.16);
+  --ink:#16100d;--ink2:#1f1713;--cream:#F6EFE7;--sand:#EFE4D8;
+  --gold:#D9B98C;--gold-d:#8E6C3E;--mute:rgba(246,239,231,.72);--line:rgba(246,239,231,.16);
   --serif:"Frank Ruhl Libre","Cormorant Garamond",Georgia,serif;
   --latin:"Cormorant Garamond",Georgia,serif;
   --sans:"Assistant",system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
   --pad:20px;
+  /* scent palette (set by JS) */
+  --s-bg:#E9D6C4;--s-ink:#4a3426;--s-acc:#9a6b4c;--s-soft:#F3E7DA;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
@@ -31,12 +36,10 @@ h1,h2,h3{margin:0;font-weight:300}
 :focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 .latin{font-family:var(--latin)}
 .wrap{max-width:1520px;margin:0 auto;padding-inline:var(--pad)}
-.ph{filter:saturate(.86) sepia(.1) contrast(1.04)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;top:-80px;right:16px;z-index:100;background:var(--cream);color:var(--ink);padding:10px 16px}
 .skip:focus{top:10px}
 
-/* ---------- shared bits ---------- */
+/* shared */
 .eyebrow{font-family:var(--latin);font-size:14px;letter-spacing:.22em;color:var(--gold);direction:ltr;text-align:right;display:block}
 .ul{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:44px}
 .ul::after{content:"";position:absolute;inset-inline:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(.3);transform-origin:right;transition:transform .9s var(--ease)}
@@ -46,66 +49,64 @@ h1,h2,h3{margin:0;font-weight:300}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:0 30px;background:var(--cream);color:var(--ink);font-size:15px;font-weight:600;letter-spacing:.02em;position:relative;overflow:hidden;isolation:isolate;transition:color .7s var(--ease)}
 .btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .7s var(--ease);z-index:-1}
 .btn:hover::before{transform:none}
-.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(244,239,230,.55)}
-.btn.ghost::before{background:var(--cream)}
-.btn.ghost:hover{color:var(--ink)}
-.btn.dark{background:var(--ink);color:var(--cream)}
-.btn.dark::before{background:var(--brown)}
-
 .chap{display:flex;align-items:baseline;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .chap .num{font-family:var(--latin);font-style:italic;font-weight:300;font-size:56px;line-height:.8;color:var(--gold)}
 .chap .lb{font-size:14px;letter-spacing:.06em;color:var(--mute)}
 .chap .pg{margin-inline-start:auto;font-family:var(--latin);font-size:14px;letter-spacing:.14em;color:var(--mute);direction:ltr}
-.light .chap{border-color:rgba(56,40,32,.18)}
+.light .chap{border-color:rgba(60,40,30,.18)}
 .light .chap .num{color:var(--gold-d)}
 .light .chap .lb,.light .chap .pg{color:#6B584B}
 .h2{font-family:var(--serif);font-weight:300;font-size:48px;line-height:1;letter-spacing:-.01em;white-space:pre-line}
+.circ{width:54px;height:54px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;display:inline-flex;align-items:center;justify-content:center;transition:background-color .5s var(--ease),color .5s var(--ease);opacity:.9}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;z-index:4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* ---------- progress + header ---------- */
+/* progress + header */
 .prog{position:fixed;top:0;right:0;left:0;height:2px;z-index:60;background:var(--gold);transform:scaleX(0);transform-origin:right;pointer-events:none}
 @supports (animation-timeline: scroll()){.prog{animation:progA linear both;animation-timeline:scroll(root)}}
 @keyframes progA{to{transform:scaleX(1)}}
 .hd{position:fixed;top:0;right:0;left:0;z-index:50;color:var(--cream);transition:background-color .6s var(--ease),transform .6s var(--ease)}
-.hd.solid{background:rgba(20,14,11,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hd.solid{background:rgba(22,16,13,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .hd.hide{transform:translateY(-100%)}
 .hd-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;border-bottom:1px solid var(--line)}
 .hd-nav{display:none;gap:34px;font-size:15px}
-.wm{font-family:var(--latin);font-weight:500;font-size:20px;letter-spacing:.46em;padding-inline-start:.46em;direction:ltr}
+.wm{font-family:var(--latin);font-weight:400;font-size:24px;letter-spacing:.01em;direction:ltr;white-space:nowrap}
+.wm i{font-style:normal;color:var(--gold)}
 .hd-end{justify-self:end;display:flex;align-items:center;gap:6px;font-size:15px}
 .cart-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--cream);color:var(--ink);font-family:var(--latin);font-size:14px;line-height:1;transition:transform .5s var(--ease)}
 .cart-n.bump{transform:scale(1.4)}
 .icon-b{width:44px;height:44px;display:none;align-items:center;justify-content:center}
 
-/* ---------- mobile menu ---------- */
+/* mobile menu */
 .mnav{position:fixed;inset:0;z-index:70;background:var(--ink);display:flex;flex-direction:column;padding:0 var(--pad) 28px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .9s var(--ease),visibility 0s .9s}
 .mnav.open{clip-path:inset(0);visibility:visible;transition:clip-path .9s var(--ease)}
 .mnav-top{display:flex;align-items:center;justify-content:space-between;height:64px;border-bottom:1px solid var(--line)}
 .mnav-links{display:flex;flex-direction:column;margin-top:28px}
-.mnav-links a{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-weight:300;font-size:42px;line-height:1.1}
+.mnav-links a{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-weight:300;font-size:40px;line-height:1.1}
 .mnav-links a span{font-family:var(--latin);font-style:italic;font-size:18px;color:var(--gold)}
-.mnav-img{margin-top:auto;height:150px;object-fit:cover;width:100%}
+.mnav-strip{margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mnav-strip img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .mnav-foot{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:16px}
 
-/* ---------- HERO ---------- */
+/* HERO */
 .hero{position:relative;background:var(--ink);overflow:hidden}
-.hero-fig{position:relative;margin:0;height:max(440px,62svh)}
-.hero-fig img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
-.hero-fig::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,rgba(20,14,11,0),var(--ink))}
-.hero-word{position:relative;z-index:2;margin:-118px 0 0;font-family:var(--latin);font-style:italic;font-weight:300;font-size:150px;line-height:.9;letter-spacing:-.03em;direction:ltr;text-align:left;padding-inline:var(--pad);pointer-events:none}
+.hero-fig{position:relative;margin:64px 0 0;height:max(460px,66svh);overflow:hidden}
+.hero-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.hero-fig::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(180deg,rgba(22,16,13,0),var(--ink))}
+.hero-word{position:relative;z-index:2;margin:-104px 0 0;font-family:var(--latin);font-style:italic;font-weight:300;font-size:128px;line-height:.9;letter-spacing:-.03em;direction:ltr;text-align:left;padding-inline:var(--pad);pointer-events:none}
 .hero-copy{position:relative;z-index:3;padding:18px var(--pad) 56px;display:flex;flex-direction:column;gap:18px}
 .hero-h{font-family:var(--serif);font-weight:300;font-size:42px;line-height:1.06}
 .hero-p{font-size:17px;line-height:1.7;font-weight:300;color:var(--mute);max-width:440px}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:8px}
 .hero-issue,.hero-count,.hero-vert{display:none}
-.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;z-index:4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* ---------- CH I · manifesto ---------- */
+/* CH I */
 .ch1{padding-block:96px 104px;background:var(--ink)}
 .ch1-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:48px}
-.quote{font-family:var(--serif);font-weight:300;font-size:34px;line-height:1.22;letter-spacing:-.005em}
+.quote{font-family:var(--serif);font-weight:300;font-size:36px;line-height:1.2;letter-spacing:-.005em}
 .quote em{font-style:normal;color:var(--gold)}
+.quote small{display:block;margin-top:18px;font-family:var(--sans);font-size:15px;color:var(--mute);direction:rtl}
 .ch1-fig{margin:0}
-.ch1-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.ch1-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%}
 .cap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:13px;color:var(--mute)}
 .cap .latin{font-style:italic;font-size:15px}
 .cols{font-size:17px;line-height:1.8;font-weight:300;color:var(--mute)}
@@ -113,121 +114,136 @@ h1,h2,h3{margin:0;font-weight:300}
 .cols .drop::first-letter{font-family:var(--serif);font-size:64px;line-height:.9;float:right;margin:6px 0 0 12px;color:var(--cream)}
 .sig{margin-top:28px;font-family:var(--latin);font-style:italic;font-size:22px;color:var(--cream);direction:ltr;text-align:right}
 
-/* ---------- CH II · collection rail ---------- */
-.ch2{padding-block:96px 104px;background:var(--ink2)}
-.ch2-head{display:flex;flex-direction:column;gap:22px;margin-top:48px}
-.ch2-head p{font-size:17px;line-height:1.75;color:var(--mute);font-weight:300;max-width:440px}
-.rail-ctl{display:none;gap:10px}
-.circ{width:54px;height:54px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(244,239,230,.4);display:inline-flex;align-items:center;justify-content:center;transition:background-color .5s var(--ease),color .5s var(--ease)}
-.circ:hover{background:var(--cream);color:var(--ink)}
-.light .circ{box-shadow:inset 0 0 0 1px rgba(56,40,32,.35)}
-.light .circ:hover{background:var(--ink);color:var(--cream)}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:48px var(--pad) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.rail::-webkit-scrollbar{display:none}
-.card{flex:0 0 78%;scroll-snap-align:start;display:flex;flex-direction:column}
-.card-fig{position:relative;margin:0;overflow:hidden;aspect-ratio:3/4;background:#2a1f19}
-.card-fig img{width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}
-.card:hover .card-fig img{transform:scale(1.06)}
-.card-n{position:absolute;top:16px;right:16px;font-family:var(--latin);font-size:15px;letter-spacing:.12em;color:var(--cream);text-shadow:0 1px 12px rgba(0,0,0,.4);direction:ltr}
-.card-tag{position:absolute;top:14px;left:14px;font-size:12px;letter-spacing:.04em;padding:5px 12px;border-radius:999px;background:rgba(20,14,11,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.card-body{display:flex;flex-direction:column;gap:4px;padding-top:18px}
-.card-l{font-family:var(--latin);font-style:italic;font-weight:300;font-size:34px;line-height:1.05;direction:ltr;text-align:right}
-.card-h{font-family:var(--serif);font-size:18px}
-.card-d{font-size:16px;line-height:1.6;font-weight:300;color:var(--mute);margin-top:6px}
-.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+/* CH II · SCENTS (color-shifting) */
+.scents{position:relative;background:var(--s-bg);color:var(--s-ink);padding-block:96px 104px;transition:background-color 1.1s var(--ease),color 1.1s var(--ease)}
+.scents .chap{border-color:color-mix(in srgb,var(--s-ink) 22%,transparent)}
+.scents .chap .num{color:var(--s-acc);transition:color 1.1s var(--ease)}
+.scents .chap .lb,.scents .chap .pg{color:color-mix(in srgb,var(--s-ink) 75%,transparent)}
+.sc-head{display:flex;flex-direction:column;gap:20px;margin-top:48px}
+.sc-head p{font-size:17px;line-height:1.75;font-weight:300;max-width:440px;opacity:.85}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:36px calc(var(--pad) * -1) 0;padding:4px var(--pad)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--s-ink) 30%,transparent);font-size:15px;transition:background-color .6s var(--ease),color .6s var(--ease),box-shadow .6s var(--ease)}
+.tab .dot{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.tab[aria-selected="true"]{background:var(--s-ink);color:var(--s-bg);box-shadow:none}
+.tab:hover:not([aria-selected="true"]){box-shadow:inset 0 0 0 1px var(--s-ink)}
+.sc-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;margin-top:40px}
+.sc-fig{position:relative;margin:0;overflow:hidden;aspect-ratio:1290/1749;background:var(--s-soft);box-shadow:0 30px 60px -30px rgba(40,20,10,.45)}
+.sc-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s var(--ease),transform 1.4s var(--ease)}
+.sc-fig img.out{opacity:0;transform:scale(1.04)}
+.sc-num{position:absolute;bottom:16px;left:16px;z-index:2;font-family:var(--latin);font-size:15px;letter-spacing:.12em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35);direction:ltr}
+.sc-info{display:flex;flex-direction:column;gap:14px}
+.sc-name{font-family:var(--latin);font-style:italic;font-weight:300;font-size:64px;line-height:.95;direction:ltr;text-align:right;letter-spacing:-.01em}
+.sc-he{font-family:var(--serif);font-size:22px}
+.sc-d{font-size:17px;line-height:1.75;font-weight:300;max-width:460px;opacity:.88}
+.swap{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.swap.out{opacity:0;transform:translateY(10px)}
+.prods{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid color-mix(in srgb,var(--s-ink) 22%,transparent)}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:18px 0;border-bottom:1px solid color-mix(in srgb,var(--s-ink) 22%,transparent)}
+.prod-t{font-family:var(--serif);font-size:20px}
+.prod-l{font-family:var(--latin);font-style:italic;font-size:17px;opacity:.8;direction:ltr;text-align:right}
+.prod-m{grid-column:1;font-size:14px;opacity:.75}
+.prod-r{grid-row:1/4;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .price{font-family:var(--latin);font-size:19px}
 .add{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:15px}
-.add.added{color:var(--gold)}
-.rail-bar{margin:28px var(--pad) 0;height:1px;background:var(--line);position:relative}
-.rail-bar i{position:absolute;top:0;right:0;height:1px;width:25%;background:var(--gold);transition:transform .3s linear}
+.add.added{opacity:.6}
+.duo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding:18px 20px;background:color-mix(in srgb,var(--s-ink) 8%,transparent)}
+.duo b{font-family:var(--serif);font-weight:400;font-size:19px;display:block}
+.duo span{font-size:14px;opacity:.78}
+.btn-s{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 24px;background:var(--s-ink);color:var(--s-bg);font-size:15px;font-weight:600;transition:background-color 1.1s var(--ease),color 1.1s var(--ease),transform .4s var(--ease)}
+.btn-s:hover{transform:translateY(-2px)}
+.sc-ctl{display:none;gap:10px;align-items:center}
+.sc-idx{font-family:var(--latin);font-size:17px;letter-spacing:.08em;min-width:62px;text-align:center;direction:ltr}
 
-/* ---------- full bleed ---------- */
-.bleed{position:relative;height:max(520px,78svh);overflow:hidden;background:var(--ink)}
-.bleed img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 50%}
-.bleed::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(20,14,11,.78) 0%,rgba(20,14,11,.1) 55%,rgba(20,14,11,0) 100%)}
-.bleed-copy{position:absolute;right:0;left:0;bottom:40px;z-index:2}
-.bleed-h{font-family:var(--serif);font-weight:300;font-size:52px;line-height:.98;white-space:pre-line}
-.bleed-c{margin-top:16px;font-family:var(--latin);font-style:italic;font-size:18px;color:var(--mute)}
+/* ACCORDION STRIP */
+.strip{display:flex;height:72svh;min-height:520px;max-height:860px;background:var(--ink);gap:2px}
+.strip a{position:relative;flex:1 1 0;overflow:hidden;transition:flex-grow 1.1s var(--ease)}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transition:transform 1.4s var(--ease),filter 1.1s var(--ease);filter:saturate(.75) brightness(.78)}
+.strip a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,16,13,.7),rgba(22,16,13,0) 50%)}
+.strip span{position:absolute;bottom:22px;right:18px;left:18px;z-index:2;font-family:var(--latin);font-style:italic;font-size:22px;line-height:1.1;direction:ltr;text-align:right;opacity:0;transform:translateY(10px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.strip a:hover,.strip a:focus-visible{flex-grow:3.2}
+.strip a:hover img,.strip a:focus-visible img{filter:none;transform:scale(1.03)}
+.strip a:hover span,.strip a:focus-visible span{opacity:1;transform:none}
+.strip-cap{position:relative}
+.strip-h{position:absolute;top:-1px;right:0;left:0;transform:translateY(-100%);pointer-events:none}
 
-/* ---------- CH III · index (light) ---------- */
-.ch3{background:var(--sand);color:var(--brown);padding-block:96px 104px}
+/* CH III ritual (light) */
+.ch3{background:var(--sand);color:#3c2a20;padding-block:96px 104px}
 .ch3-intro{margin-top:48px;display:flex;flex-direction:column;gap:22px}
 .ch3-intro p{font-size:17px;line-height:1.75;font-weight:300;color:#4f3f35;max-width:440px}
-.idx{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid rgba(56,40,32,.2)}
-.idx li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;row-gap:8px;padding:26px 0;border-bottom:1px solid rgba(56,40,32,.2);transition:padding .9s var(--ease)}
+.idx{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid rgba(60,40,30,.2)}
+.idx li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;row-gap:8px;padding:26px 0;border-bottom:1px solid rgba(60,40,30,.2)}
 .idx-n{font-family:var(--latin);font-style:italic;font-size:40px;line-height:1;color:var(--gold-d)}
 .idx-t{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.1;transition:transform .9s var(--ease)}
+.idx-t small{display:block;font-family:var(--latin);font-style:italic;font-size:17px;color:#7a6656;margin-top:6px;direction:ltr;text-align:right}
 .idx-p{grid-column:2;font-size:16px;line-height:1.7;font-weight:300;color:#5c4b40}
 .idx-img{display:none}
 
-/* ---------- CH IV · ingredients ---------- */
+/* CH IV gift box */
 .ch4{padding-block:96px 104px;background:var(--ink)}
 .ch4-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;margin-top:48px}
 .ch4-fig{margin:0}
-.ch4-fig img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.ing{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
-.ing li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;row-gap:4px;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .9s var(--ease)}
-.ing li:hover{padding-inline-start:12px}
-.ing-n{font-family:var(--latin);font-size:15px;color:var(--mute);padding-top:8px;direction:ltr;text-align:right}
-.ing-name{font-family:var(--serif);font-weight:300;font-size:28px;transition:color .8s var(--ease)}
-.ing li:hover .ing-name{color:var(--gold)}
-.ing-lat{grid-column:2;font-family:var(--latin);font-style:italic;font-size:17px;color:var(--gold);direction:ltr;text-align:right}
-.ing-d{grid-column:2;font-size:16px;line-height:1.65;color:var(--mute);font-weight:300}
-.qual{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:72px;padding-top:36px;border-top:1px solid rgba(210,181,127,.4)}
-.q-t{font-family:var(--serif);font-size:22px;display:block;margin-bottom:6px}
-.q-p{font-size:16px;line-height:1.65;color:var(--mute);font-weight:300}
+.ch4-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%}
+.box-list{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
+.box-list li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;row-gap:4px;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .9s var(--ease)}
+.box-list li:hover{padding-inline-start:12px}
+.bl-n{font-family:var(--latin);font-size:15px;color:var(--mute);padding-top:8px;direction:ltr;text-align:right}
+.bl-name{font-family:var(--serif);font-weight:300;font-size:28px;transition:color .8s var(--ease)}
+.box-list li:hover .bl-name{color:var(--gold)}
+.bl-d{grid-column:2;font-size:16px;line-height:1.65;color:var(--mute);font-weight:300}
+.ch4-cta{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:36px}
 
-/* ---------- letters (light) ---------- */
-.letters{background:var(--sand);color:var(--brown);padding-block:96px 104px}
+/* letters (light) */
+.letters{background:var(--sand);color:#3c2a20;padding-block:96px 104px}
 .let-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:48px}
 .let-fig{margin:0}
-.let-fig img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.let-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 55%}
 .let-q{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.32;margin:0;min-height:200px;transition:opacity .45s var(--ease)}
 .let-mark{display:block;font-family:var(--latin);font-size:140px;line-height:.55;height:56px;color:var(--gold-d)}
-.let-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:36px;padding-top:22px;border-top:1px solid rgba(56,40,32,.18)}
+.let-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:36px;padding-top:22px;border-top:1px solid rgba(60,40,30,.18)}
 .let-who{display:flex;flex-direction:column;gap:2px}
 .let-prod{font-family:var(--latin);font-style:italic;font-size:17px;color:#6B584B}
 .let-ctl{display:flex;align-items:center;gap:12px}
-.let-idx{font-family:var(--latin);font-size:17px;letter-spacing:.08em;min-width:62px;text-align:center;direction:ltr}
+.letters .circ:hover{background:#3c2a20;color:var(--sand)}
 
-/* ---------- final ---------- */
+/* final */
 .final{position:relative;background:var(--ink);display:grid;grid-template-columns:minmax(0,1fr)}
-.final-fig{margin:0;height:max(420px,60svh);overflow:hidden}
-.final-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.final-fig{margin:0;height:max(440px,64svh);overflow:hidden}
+.final-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .final-copy{padding:56px var(--pad) 72px;display:flex;flex-direction:column;gap:22px;justify-content:center}
 .final-h{font-family:var(--serif);font-weight:300;font-size:48px;line-height:1;white-space:pre-line}
 .final-p{font-size:17px;line-height:1.7;color:var(--mute);font-weight:300;max-width:420px}
+.ig{display:inline-flex;align-items:center;gap:12px;font-family:var(--latin);font-size:22px;font-style:italic;direction:ltr}
+.ig svg{flex:none}
 
-/* ---------- footer ---------- */
+/* footer */
 .ft{position:relative;background:#0e0907;padding-top:88px;overflow:hidden}
 .ft-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
-.ft-h{font-family:var(--serif);font-weight:300;font-size:36px;line-height:1.1}
+.ft-h{font-family:var(--serif);font-weight:300;font-size:36px;line-height:1.1;margin-top:14px}
 .ft-p{font-size:16px;line-height:1.7;color:var(--mute);font-weight:300;margin-top:12px;max-width:420px}
-.ft-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:24px;border-bottom:1px solid rgba(244,239,230,.4);max-width:520px}
+.ft-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:24px;border-bottom:1px solid rgba(246,239,231,.4);max-width:520px}
 .ft-form label{width:100%;font-size:13px;letter-spacing:.06em;color:var(--mute)}
 .ft-form input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--cream);font:inherit;font-size:17px;padding:10px 0 14px;min-height:50px;direction:ltr;text-align:right}
-.ft-form input::placeholder{color:rgba(244,239,230,.45)}
+.ft-form input::placeholder{color:rgba(246,239,231,.45)}
 .ft-form button{min-height:50px;font-size:15px;display:inline-flex;align-items:center;gap:10px}
 .ft-msg{min-height:24px;margin-top:10px;font-size:14px;color:var(--gold)}
 .ft-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
 .ft-ct{display:block;font-family:var(--latin);font-size:14px;letter-spacing:.18em;color:var(--gold);margin-bottom:10px;direction:ltr;text-align:right}
-.ft-c a{display:flex;align-items:center;min-height:38px;font-size:15px;color:rgba(244,239,230,.78);transition:color .5s var(--ease)}
+.ft-c a{display:flex;align-items:center;min-height:38px;font-size:15px;color:rgba(246,239,231,.78);transition:color .5s var(--ease)}
 .ft-c a:hover{color:var(--cream)}
-.ft-big{margin:72px 0 0;font-family:var(--latin);font-style:italic;font-weight:300;font-size:26vw;line-height:.78;text-align:center;color:#2a1f19;direction:ltr;white-space:nowrap;user-select:none}
-.ft-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px 28px;border-top:1px solid var(--line);font-size:13px;color:rgba(244,239,230,.6)}
+.ft-big{margin:72px 0 0;font-family:var(--latin);font-style:italic;font-weight:300;font-size:21vw;line-height:.8;text-align:center;color:#2b201a;direction:ltr;white-space:nowrap;user-select:none}
+.ft-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px 28px;border-top:1px solid var(--line);font-size:13px;color:rgba(246,239,231,.6)}
 .ft-bottom nav{display:flex;gap:20px}
 
 .toast{position:fixed;bottom:22px;left:50%;z-index:80;transform:translate(-50%,24px);opacity:0;background:var(--cream);color:var(--ink);padding:14px 22px;font-size:15px;display:flex;gap:12px;align-items:center;transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.toast i{width:6px;height:6px;border-radius:50%;background:var(--gold-d)}
+.toast i{width:8px;height:8px;border-radius:50%;background:var(--s-acc)}
 
-/* ---------- motion ---------- */
+/* motion */
 @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes clipIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-@keyframes zoomOut{from{transform:scale(1.18)}to{transform:scale(1)}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes drift{from{transform:translateY(-6%)}to{transform:translateY(6%)}}
-@keyframes wordIn{from{opacity:0;transform:translateY(60px);letter-spacing:.04em}to{opacity:1;transform:none}}
+@keyframes zoomOut{from{transform:scale(1.16)}to{transform:scale(1)}}
+@keyframes wordIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
 .hero-fig img{animation:zoomOut 2.6s var(--ease) both}
 .hero-word{animation:wordIn 2s var(--ease) .3s both}
 .in{animation:up 1.4s var(--ease) both}
@@ -236,65 +252,69 @@ h1,h2,h3{margin:0;font-weight:300}
   .rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
   .rv-img{animation:clipIn linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
   .rv-img img{animation:zoomOut linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
-  .bleed img{animation:drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
 }
+.rv-img{overflow:hidden}
 .io-hide{opacity:0;transform:translateY(40px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}
 .io-show{opacity:1;transform:none}
 
-/* ---------- tablet+ ---------- */
 @media (min-width:700px){
   :root{--pad:40px}
-  .card{flex-basis:46%}
-  .qual{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .strip span{font-size:26px}
 }
-/* ---------- desktop ---------- */
+@media (max-width:699px){
+  .strip{height:auto;min-height:0;display:grid;grid-template-columns:repeat(2,1fr)}
+  .strip a{aspect-ratio:3/4}
+  .strip a:first-child{grid-column:1/-1;aspect-ratio:4/3}
+  .strip img{filter:none}
+  .strip span{opacity:1;transform:none;font-size:20px}
+}
 @media (min-width:1000px){
   :root{--pad:56px}
   .hd-row{height:80px}
   .hd-nav{display:flex}
   .hd-menu{display:none}
   .icon-b{display:inline-flex}
-  .wm{font-size:22px}
+  .wm{font-size:27px}
 
   .hero{height:max(760px,100svh)}
-  .hero-fig{position:absolute;top:0;left:0;width:65%;height:100%}
-  .hero-fig::after{inset:0 0 0 auto;width:45%;height:100%;background:linear-gradient(90deg,rgba(20,14,11,0),var(--ink))}
-  .hero-word{position:absolute;margin:0;padding:0;top:12%;right:29%;font-size:clamp(260px,27vw,430px);text-align:right}
-  .hero-copy{position:absolute;right:var(--pad);bottom:clamp(56px,8vh,96px);width:440px;padding:0}
-  .hero-h{font-size:clamp(46px,3.8vw,58px)}
+  .hero-fig{position:absolute;top:0;left:0;width:46%;height:100%;margin:0}
+  .hero-fig img{object-position:50% 50%}
+  .hero-fig::after{inset:0 0 0 auto;width:30%;height:100%;background:linear-gradient(90deg,rgba(22,16,13,0),var(--ink))}
+  .hero-word{position:absolute;margin:0;padding:0;top:13%;right:24%;font-size:clamp(240px,24vw,400px);text-align:right}
+  .hero-copy{position:absolute;right:var(--pad);bottom:clamp(56px,8vh,96px);width:460px;padding:0}
+  .hero-h{font-size:clamp(46px,3.9vw,60px)}
   .hero-issue{display:flex;position:absolute;top:calc(80px + 6vh);right:var(--pad);z-index:3;flex-direction:column;gap:10px}
   .hero-issue>span{font-size:13px;letter-spacing:.08em;color:var(--mute)}
-  .hero-issue .thumbs{display:flex;gap:14px}
-  .hero-issue a{display:flex;flex-direction:column;gap:8px;width:96px}
-  .hero-issue img{width:96px;height:124px;object-fit:cover;transition:transform .9s var(--ease),opacity .9s var(--ease);opacity:.85}
-  .hero-issue a:hover img{transform:translateY(-6px);opacity:1}
-  .hero-issue small{font-family:var(--latin);font-size:13px;color:var(--mute);direction:ltr;text-align:right}
-  .hero-count{display:flex;position:absolute;left:var(--pad);bottom:40px;z-index:3;align-items:center;gap:18px;font-size:13px;color:var(--mute)}
+  .hero-issue .thumbs{display:flex;gap:12px}
+  .hero-issue button{display:flex;flex-direction:column;gap:8px;width:84px;text-align:right}
+  .hero-issue img{width:84px;height:112px;object-fit:cover;transition:transform .9s var(--ease),opacity .9s var(--ease);opacity:.85}
+  .hero-issue button:hover img{transform:translateY(-6px);opacity:1}
+  .hero-issue small{font-family:var(--latin);font-size:13px;color:var(--mute);direction:ltr}
+  .hero-count{display:flex;position:absolute;left:calc(46% + 32px);bottom:40px;z-index:3;align-items:center;gap:18px;font-size:13px;color:var(--mute)}
   .hero-count b{font-family:var(--latin);font-weight:400;font-size:16px;letter-spacing:.1em;color:var(--cream);direction:ltr}
-  .hero-count i{width:120px;height:1px;background:rgba(244,239,230,.3);position:relative;display:block}
+  .hero-count i{width:120px;height:1px;background:rgba(246,239,231,.3);position:relative;display:block}
   .hero-count i::after{content:"";position:absolute;inset:0 auto 0 0;width:30px;background:var(--gold)}
-  .hero-vert{display:block;position:absolute;top:50%;left:20px;z-index:3;margin:0;transform:rotate(-90deg) translateX(-50%);transform-origin:left top;font-family:var(--latin);font-size:12px;letter-spacing:.32em;color:var(--mute);direction:ltr;white-space:nowrap}
+  .hero-vert{display:block;position:absolute;top:50%;left:calc(46% + 22px);z-index:3;margin:0;transform:rotate(-90deg) translateX(-50%);transform-origin:left top;font-family:var(--latin);font-size:12px;letter-spacing:.32em;color:var(--mute);direction:ltr;white-space:nowrap}
 
-  .ch1,.ch2,.ch3,.ch4,.letters{padding-block:160px 168px}
+  .ch1,.scents,.ch3,.ch4,.letters{padding-block:150px 160px}
   .h2{font-size:clamp(72px,7vw,110px)}
   .ch1-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:72px;margin-top:88px}
-  .quote{grid-column:1/9;font-size:clamp(44px,4.4vw,68px);line-height:1.14}
+  .quote{grid-column:1/9;font-size:clamp(46px,4.6vw,72px);line-height:1.12}
   .ch1-fig{grid-column:9/13;grid-row:1/3;align-self:start;margin-top:120px}
   .cols{grid-column:2/8;column-count:2;column-gap:48px;column-rule:1px solid var(--line)}
   .cols p{break-inside:avoid-column}
 
-  .ch2-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-top:88px}
-  .ch2-head .h2{grid-column:1/7}
-  .ch2-head p{grid-column:7/11}
-  .rail-ctl{display:flex;grid-column:11/13;justify-self:end}
-  .rail{padding-top:72px;gap:24px}
-  .card{flex-basis:calc((100% - 48px) / 3.2)}
-  .card:nth-child(even){margin-top:80px}
-  .card-l{font-size:40px}
+  .sc-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-top:88px}
+  .sc-head .h2{grid-column:1/7}
+  .sc-head p{grid-column:7/11}
+  .sc-ctl{display:flex;grid-column:11/13;justify-self:end}
+  .tabs{margin:56px 0 0;padding:4px 0;flex-wrap:wrap}
+  .sc-stage{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-top:56px;align-items:center}
+  .sc-info{grid-column:1/6;grid-row:1}
+  .sc-fig{grid-column:7/13;grid-row:1}
+  .sc-name{font-size:clamp(76px,7.4vw,124px)}
 
-  .bleed{height:max(640px,96svh)}
-  .bleed-copy{bottom:72px}
-  .bleed-h{font-size:clamp(90px,9vw,150px);line-height:.92}
+  .strip-h .wrap{padding-bottom:0}
 
   .ch3-intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-top:88px}
   .ch3-intro .h2{grid-column:1/8}
@@ -304,19 +324,15 @@ h1,h2,h3{margin:0;font-weight:300}
   .idx-n{font-size:56px}
   .idx-t{font-size:clamp(36px,3.4vw,52px)}
   .idx-p{grid-column:3}
-  .idx-img{display:block;grid-column:4;justify-self:end;width:132px;height:164px;object-fit:cover;opacity:0;transform:scale(.9) rotate(-3deg);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .idx-img{display:block;grid-column:4;justify-self:end;width:132px;height:170px;object-fit:cover;opacity:0;transform:scale(.9) rotate(-3deg);transition:opacity .8s var(--ease),transform .8s var(--ease)}
   .idx li:hover .idx-img{opacity:1;transform:none}
   .idx li:hover .idx-t{transform:translateX(-14px)}
 
   .ch4-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-top:88px}
   .ch4-list{grid-column:1/7}
   .ch4-fig{grid-column:8/13;position:sticky;top:120px;align-self:start}
-  .ch4-fig img{aspect-ratio:4/5}
-  .ing li{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);align-items:baseline;padding:30px 0}
-  .ing-name{font-size:38px}
-  .ing-lat{grid-column:3;text-align:left}
-  .ing-d{grid-column:2/4}
-  .qual{grid-column:1/-1;margin-top:120px}
+  .box-list li{grid-template-columns:64px minmax(0,1fr);padding:30px 0}
+  .bl-name{font-size:38px}
 
   .let-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;margin-top:88px}
   .let-body{grid-column:1/8}
@@ -334,7 +350,7 @@ h1,h2,h3{margin:0;font-weight:300}
   .ft-news{grid-column:1/6}
   .ft-h{font-size:52px}
   .ft-cols{grid-column:8/13;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .ft-big{font-size:clamp(200px,23vw,380px);margin-top:140px}
+  .ft-big{font-size:clamp(160px,16vw,300px);margin-top:140px}
   .mnav{display:none}
 }
 @media (hover:none){.idx-img{display:none!important}}
@@ -350,37 +366,37 @@ h1,h2,h3{margin:0;font-weight:300}
 <a class="skip" href="#main">דילוג לתוכן</a>
 <div class="prog" aria-hidden="true"></div>
 
-<!-- HEADER -->
 <header class="hd" id="hd">
 <div class="wrap">
 <div class="hd-row">
 <nav class="hd-nav" aria-label="ניווט ראשי">
-<a class="ul" href="#collection">קולקציה</a>
+<a class="ul" href="#scents">הריחות</a>
 <a class="ul" href="#ritual">הטקס</a>
-<a class="ul" href="#ingredients">רכיבים</a>
-<a class="ul" href="#manifesto">הסטודיו</a>
+<a class="ul" href="#gift">מארז מתנה</a>
+<a class="ul" href="#story">הסיפור</a>
 </nav>
 <button class="hd-menu ul" type="button" id="menu-open" aria-expanded="false" aria-controls="mnav">תפריט</button>
-<a class="wm" href="#top" aria-label="AURÈLE — עמוד הבית">AURÈLE</a>
+<a class="wm" href="#top" aria-label="Éclat de belleza — עמוד הבית">Éclat <i>de</i> belleza</a>
 <div class="hd-end">
-<button class="icon-b" type="button" aria-label="חיפוש"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg></button>
-<a class="ul" href="#collection" aria-label="סל קניות">סל <span class="cart-n" id="cart-n">0</span></a>
+<a class="icon-b" href="https://www.instagram.com/eclat.de.belleza/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"></circle></svg></a>
+<a class="ul" href="#scents" aria-label="סל קניות">סל <span class="cart-n" id="cart-n">0</span></a>
 </div>
 </div>
 </div>
 </header>
 
-<!-- MOBILE MENU -->
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="תפריט">
-<div class="mnav-top"><button class="ul" type="button" id="menu-close">סגירה</button><span class="wm">AURÈLE</span><span style="width:44px"></span></div>
+<div class="mnav-top"><button class="ul" type="button" id="menu-close">סגירה</button><span class="wm">Éclat <i>de</i> belleza</span><span style="width:44px"></span></div>
 <nav class="mnav-links" aria-label="ניווט במובייל">
-<a href="#manifesto">המניפסט <span>I</span></a>
-<a href="#collection">האוסף <span>II</span></a>
+<a href="#story">הסיפור <span>I</span></a>
+<a href="#scents">הריחות <span>II</span></a>
 <a href="#ritual">הטקס <span>III</span></a>
-<a href="#ingredients">רכיבים <span>IV</span></a>
+<a href="#gift">מארז מתנה <span>IV</span></a>
 </nav>
-<img class="mnav-img ph" src="img/pedestal-800.jpg" alt="" loading="lazy">
-<div class="mnav-foot"><span>ייעוץ אישי</span><span class="latin">Instagram</span></div>
+<div class="mnav-strip" aria-hidden="true">
+<img src="img/lemon-sm.jpg" alt="" loading="lazy"><img src="img/watermelon-sm.jpg" alt="" loading="lazy"><img src="img/lavender-sm.jpg" alt="" loading="lazy"><img src="img/coconut-sm.jpg" alt="" loading="lazy"><img src="img/cherry-sm.jpg" alt="" loading="lazy">
+</div>
+<div class="mnav-foot"><span>Natural Body Care</span><a class="latin" href="https://www.instagram.com/eclat.de.belleza/" target="_blank" rel="noopener">@eclat.de.belleza</a></div>
 </div>
 
 <main id="main">
@@ -388,160 +404,148 @@ h1,h2,h3{margin:0;font-weight:300}
 <!-- HERO -->
 <section class="hero grain" id="top">
 <figure class="hero-fig">
-<img class="ph" src="img/handdrop-1600.jpg" srcset="img/handdrop-800.jpg 800w, img/handdrop-1600.jpg 1600w" sizes="(min-width:1000px) 65vw, 100vw" alt="יד מטפטפת סרום ענבר באור לילה" fetchpriority="high">
+<img src="img/coconut.jpg" srcset="img/coconut-sm.jpg 645w, img/coconut.jpg 1290w" sizes="(min-width:1000px) 46vw, 100vw" alt="מארז Coconut &amp; Vanilla: חמאת גוף ופילינג בקופסה שקופה עם קוקוס, וניל ופרחים" fetchpriority="high">
 </figure>
-<p class="hero-word" aria-hidden="true">Nuit</p>
+<p class="hero-word" aria-hidden="true">Éclat</p>
 <div class="hero-issue in d1">
-<span>בגיליון הזה</span>
+<span>חמישה ריחות. בחרי את שלך.</span>
 <div class="thumbs">
-<a href="#collection"><img class="ph" src="img/pedestal-800.jpg" alt="Sérum de Nuit" loading="lazy"><small>01 — Sérum</small></a>
-<a href="#collection"><img class="ph" src="img/jarshadow-800.jpg" alt="Crème Absolue" loading="lazy"><small>02 — Crème</small></a>
-<a href="#collection"><img class="ph" src="img/eucalyptus-800.jpg" alt="Huile Précieuse" loading="lazy"><small>03 — Huile</small></a>
+<button type="button" data-goto="lavender"><img src="img/lavender-sm.jpg" alt="" loading="lazy"><small>Lavender</small></button>
+<button type="button" data-goto="watermelon"><img src="img/watermelon-sm.jpg" alt="" loading="lazy"><small>Watermelon</small></button>
+<button type="button" data-goto="lemon"><img src="img/lemon-sm.jpg" alt="" loading="lazy"><small>Lemon &amp; Mint</small></button>
 </div>
 </div>
 <div class="hero-copy">
-<span class="eyebrow in d2">N°01 — ÉDITION D'HIVER</span>
-<h1 class="hero-h in d3">הלילה הוא הטקס שלך.</h1>
-<p class="hero-p in d4">סרום לילה מרוכז, שנספג בזמן שאת ישנה ומתעורר איתך זוהר. נוסחה של שמן ורדים, סקוואלן וזמן.</p>
+<span class="eyebrow in d2">NATURAL BODY CARE — N°01</span>
+<h1 class="hero-h in d3">העור שלך ראוי לקצת יוקרה.</h1>
+<p class="hero-p in d4">חמאות גוף ופילינג בחמישה ריחות, ארוזים ביד במארז שקוף ובנייר משי בצבע הריח. טקס קטן של פינוק, בכל מקלחת.</p>
 <div class="hero-cta in d5">
-<a class="btn" href="#collection">לגלות את הסרום <span aria-hidden="true">←</span></a>
-<a class="ul" href="#bleed">לצפייה בקמפיין</a>
+<a class="btn" href="#scents">לבחירת הריח <span aria-hidden="true">←</span></a>
+<a class="ul" href="#gift">מארז מתנה</a>
 </div>
 </div>
-<div class="hero-count" aria-hidden="true"><b>01 / 04</b><i></i><span>גללו לפרק הבא</span></div>
-<p class="hero-vert" aria-hidden="true">LE RITUEL DU SOIR — ÉDITION N°01</p>
+<div class="hero-count" aria-hidden="true"><b>01 / 05</b><i></i><span>גללו לפרק הבא</span></div>
 </section>
 
-<!-- CH I · MANIFESTO -->
-<section class="ch1" id="manifesto" aria-labelledby="ch1-t">
+<!-- CH I -->
+<section class="ch1" id="story" aria-labelledby="ch1-t">
 <div class="wrap">
-<div class="chap rv"><span class="num">I</span><span class="lb" id="ch1-t">פרק ראשון — המניפסט</span><span class="pg">P. 02</span></div>
+<div class="chap rv"><span class="num">I</span><span class="lb" id="ch1-t">פרק ראשון — הסיפור</span><span class="pg">P. 02</span></div>
 <div class="ch1-grid">
-<p class="quote rv">יופי אמיתי לא צועק. הוא נבנה <em>בשקט, שכבה אחר שכבה,</em> בשעות שבהן אף אחד לא מסתכל.</p>
+<p class="quote rv">לכל ריח יש את <em>הקסם שלו,</em> וכל פרט נעשה באהבה.<small>כל ריחה إلها سحرها، وكل تفصيلة معمولة بحب</small></p>
 <figure class="ch1-fig rv-img">
-<img class="ph" src="img/model-800.jpg" srcset="img/model-800.jpg 800w, img/model-1600.jpg 1600w" sizes="(min-width:1000px) 30vw, 100vw" alt="דיוקן אישה עם עור טבעי ואור רך" loading="lazy">
-<figcaption class="cap"><span>העור, כפי שהוא.</span><span class="latin">Portrait — N°01</span></figcaption>
+<img src="img/lavender-sm.jpg" srcset="img/lavender-sm.jpg 645w, img/lavender.jpg 1290w" sizes="(min-width:1000px) 30vw, 100vw" alt="מארז Lavender &amp; Vanilla עם ענפי לבנדר, פרחי וניל ומקלות וניל" loading="lazy">
+<figcaption class="cap"><span>לבנדר ווניל, לסוף היום.</span><span class="latin">Lavender &amp; Vanilla</span></figcaption>
 </figure>
 <div class="cols rv">
-<p class="drop">הכול התחיל בסטודיו קטן, עם שאלה אחת: מה העור באמת צריך? לא עוד הבטחות ולא עוד רעש. רק מה שעובד, ובמינון הנכון.</p>
-<p>כל נוסחה עוברת חודשים של פיתוח לפני שהיא מגיעה אלייך. אנחנו מייצרים במנות קטנות, בוחרים כל רכיב ביד, ולא מוותרים על אף שלב.</p>
-<p>התוצאה היא טקס, לא שגרה. כמה דקות בערב שבהן העור מקבל את מה שהוא צריך, והראש מקבל שקט.</p>
-<p class="sig">— Maison AURÈLE</p>
+<p class="drop">Éclat de belleza נולד מאהבה לרגעים הקטנים: מקלחת חמה, ריח שנשאר על העור, ותחושה שמישהו חשב עלייך.</p>
+<p>כל קולקציה בנויה סביב ריח אחד, ומגיעה בזוג: פילינג גוף שמחליק ומעורר, וחמאת גוף עשירה שעוטפת ומרככת.</p>
+<p>כל מארז נארז ביד, בקופסה שקופה ובנייר משי בצבע הריח, כך שהוא מוכן להיות מתנה, גם אם המתנה היא לעצמך.</p>
+<p class="sig">— Éclat de belleza</p>
 </div>
 </div>
 </div>
 </section>
 
-<!-- CH II · COLLECTION -->
-<section class="ch2" id="collection" aria-labelledby="ch2-t">
+<!-- CH II · SCENTS -->
+<section class="scents" id="scents" aria-labelledby="sc-t">
 <div class="wrap">
-<div class="chap rv"><span class="num">II</span><span class="lb">פרק שני — האוסף</span><span class="pg">P. 04</span></div>
-<div class="ch2-head rv">
-<h2 class="h2" id="ch2-t">ארבעה
-פרקים.</h2>
-<p>ארבעה מוצרים שנבנו לעבוד לבד, ויחד הם טקס אחד. גללו הצידה כדי לדפדף.</p>
-<div class="rail-ctl">
-<button class="circ" type="button" id="rail-prev" aria-label="המוצר הקודם"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
-<button class="circ" type="button" id="rail-next" aria-label="המוצר הבא"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div class="chap rv"><span class="num">II</span><span class="lb">פרק שני — הריחות</span><span class="pg">P. 04</span></div>
+<div class="sc-head rv">
+<h2 class="h2" id="sc-t">חמישה ריחות.
+אחד שלך.</h2>
+<p>כל ריח מגיע בזוג: פילינג גוף וחמאת גוף. בחרי ריח, והעמוד כולו יתלבש בצבעים שלו.</p>
+<div class="sc-ctl">
+<button class="circ" type="button" id="sc-prev" aria-label="הריח הקודם"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+<span class="sc-idx" id="sc-idx">01 / 05</span>
+<button class="circ" type="button" id="sc-next" aria-label="הריח הבא"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
 </div>
 </div>
+<div class="tabs" role="tablist" aria-label="בחירת ריח" id="tabs"></div>
+<div class="sc-stage" id="sc-panel" role="tabpanel" aria-live="polite">
+<figure class="sc-fig">
+<img id="sc-img" src="img/coconut.jpg" srcset="img/coconut-sm.jpg 645w, img/coconut.jpg 1290w" sizes="(min-width:1000px) 44vw, 100vw" alt="" loading="lazy">
+<span class="sc-num" id="sc-num">N°01</span>
+</figure>
+<div class="sc-info">
+<span class="sc-name swap" id="sc-name">Coconut &amp; Vanilla</span>
+<h3 class="sc-he swap" id="sc-he">קוקוס ווניל</h3>
+<p class="sc-d swap" id="sc-d"></p>
+<ul class="prods swap" id="sc-prods">
+<li class="prod">
+<span class="prod-t">פילינג גוף</span>
+<span class="prod-l" id="sc-scrub-l">Body Scrub</span>
+<span class="prod-m">250 ml · לשימוש במקלחת, על עור רטוב</span>
+<div class="prod-r"><span class="price">[מחיר]</span><button class="add ul" type="button" data-kind="scrub">הוספה לסל +</button></div>
+</li>
+<li class="prod">
+<span class="prod-t">חמאת גוף</span>
+<span class="prod-l" id="sc-butter-l">Body Butter</span>
+<span class="prod-m">200 g · על עור לח, אחרי המקלחת</span>
+<div class="prod-r"><span class="price">[מחיר]</span><button class="add ul" type="button" data-kind="butter">הוספה לסל +</button></div>
+</li>
+</ul>
+<div class="duo swap">
+<div><b>המארז הזוגי</b><span>פילינג + חמאה, בקופסת מתנה שקופה · [מחיר]</span></div>
+<button class="btn-s add" type="button" data-kind="duo">להוספת המארז ←</button>
 </div>
-<div class="rail" id="rail" tabindex="0" aria-label="קולקציית מוצרים">
-<article class="card">
-<figure class="card-fig"><img class="ph" src="img/pedestal-800.jpg" srcset="img/pedestal-800.jpg 800w, img/pedestal-1600.jpg 1600w" sizes="(min-width:1000px) 30vw, 80vw" alt="בקבוק סרום ענבר על כן עץ" loading="lazy"><span class="card-n">N°01</span><span class="card-tag">הנמכר ביותר</span></figure>
-<div class="card-body">
-<span class="card-l">Sérum de Nuit</span>
-<h3 class="card-h">סרום לילה מחדש</h3>
-<p class="card-d">סרום עשיר לשעות שבהן העור מתחדש. נספג בשקט ומתעורר זוהר.</p>
-<div class="card-foot"><span class="price">[מחיר]</span><button class="add ul" type="button">הוספה לסל <span aria-hidden="true">+</span></button></div>
 </div>
-</article>
-<article class="card">
-<figure class="card-fig"><img class="ph" src="img/jarshadow-800.jpg" srcset="img/jarshadow-800.jpg 800w, img/jarshadow-1600.jpg 1600w" sizes="(min-width:1000px) 30vw, 80vw" alt="צנצנת קרם פתוחה באור וצל" loading="lazy"><span class="card-n">N°02</span></figure>
-<div class="card-body">
-<span class="card-l">Crème Absolue</span>
-<h3 class="card-h">קרם לחות מזין</h3>
-<p class="card-d">קרם קטיפתי לבוקר ולערב. עוטף, מרכך ונשאר.</p>
-<div class="card-foot"><span class="price">[מחיר]</span><button class="add ul" type="button">הוספה לסל <span aria-hidden="true">+</span></button></div>
-</div>
-</article>
-<article class="card">
-<figure class="card-fig"><img class="ph" src="img/marble-800.jpg" srcset="img/marble-800.jpg 800w, img/marble-1600.jpg 1600w" sizes="(min-width:1000px) 30vw, 80vw" alt="בקבוק טפטפת לבן על משטח שיש" loading="lazy" style="object-position:30% 50%"><span class="card-n">N°03</span></figure>
-<div class="card-body">
-<span class="card-l">Fluide Lumière</span>
-<h3 class="card-h">פלואיד הארה</h3>
-<p class="card-d">שכבה קלה כמו מים, שמשאירה את העור מואר ואחיד לאורך היום.</p>
-<div class="card-foot"><span class="price">[מחיר]</span><button class="add ul" type="button">הוספה לסל <span aria-hidden="true">+</span></button></div>
-</div>
-</article>
-<article class="card">
-<figure class="card-fig"><img class="ph" src="img/eucalyptus-800.jpg" srcset="img/eucalyptus-800.jpg 800w, img/eucalyptus-1600.jpg 1600w" sizes="(min-width:1000px) 30vw, 80vw" alt="בקבוק שמן פנים עם ענף אקליפטוס על פשתן" loading="lazy"><span class="card-n">N°04</span><span class="card-tag">מהדורה מוגבלת</span></figure>
-<div class="card-body">
-<span class="card-l">Huile Précieuse</span>
-<h3 class="card-h">שמן פנים יקר</h3>
-<p class="card-d">תערובת שמנים נדירים שנאספים פעם בעונה. כמה טיפות בערב, ובבוקר העור מלא חיים.</p>
-<div class="card-foot"><span class="price">[מחיר]</span><button class="add ul" type="button">הוספה לסל <span aria-hidden="true">+</span></button></div>
-</div>
-</article>
-</div>
-<div class="rail-bar" aria-hidden="true"><i id="rail-bar"></i></div>
-</section>
-
-<!-- FULL BLEED -->
-<section class="bleed grain" id="bleed" aria-label="הקמפיין">
-<img class="ph" src="img/oilskin-1600.jpg" srcset="img/oilskin-800.jpg 800w, img/oilskin-1600.jpg 1600w" sizes="100vw" alt="טיפת שמן זהוב נוגעת בעור" loading="lazy">
-<div class="bleed-copy">
-<div class="wrap">
-<h2 class="bleed-h rv">שלוש טיפות.
-לילה אחד.</h2>
-<p class="bleed-c latin rv">Huile Précieuse — à la peau nue</p>
 </div>
 </div>
 </section>
 
-<!-- CH III · INDEX -->
+<!-- STRIP -->
+<section aria-label="כל הריחות">
+<div class="strip" id="strip">
+<a href="#scents" data-goto="lemon"><img src="img/lemon-sm.jpg" srcset="img/lemon-sm.jpg 645w, img/lemon.jpg 1290w" sizes="(min-width:700px) 40vw, 100vw" alt="מארז Lemon &amp; Mint" loading="lazy"><span>Lemon &amp; Mint</span></a>
+<a href="#scents" data-goto="watermelon"><img src="img/watermelon-sm.jpg" srcset="img/watermelon-sm.jpg 645w, img/watermelon.jpg 1290w" sizes="(min-width:700px) 40vw, 50vw" alt="מארז Watermelon" loading="lazy"><span>Watermelon</span></a>
+<a href="#scents" data-goto="lavender"><img src="img/lavender-sm.jpg" srcset="img/lavender-sm.jpg 645w, img/lavender.jpg 1290w" sizes="(min-width:700px) 40vw, 50vw" alt="מארז Lavender &amp; Vanilla" loading="lazy"><span>Lavender &amp; Vanilla</span></a>
+<a href="#scents" data-goto="coconut"><img src="img/coconut-sm.jpg" srcset="img/coconut-sm.jpg 645w, img/coconut.jpg 1290w" sizes="(min-width:700px) 40vw, 50vw" alt="מארז Coconut &amp; Vanilla" loading="lazy"><span>Coconut &amp; Vanilla</span></a>
+<a href="#scents" data-goto="cherry"><img src="img/cherry-sm.jpg" srcset="img/cherry-sm.jpg 645w, img/cherry.jpg 1290w" sizes="(min-width:700px) 40vw, 50vw" alt="מארז Cherry &amp; Vanilla" loading="lazy"><span>Cherry &amp; Vanilla</span></a>
+</div>
+</section>
+
+<!-- CH III · RITUAL -->
 <section class="ch3 light" id="ritual" aria-labelledby="ch3-t">
 <div class="wrap">
-<div class="chap rv"><span class="num">III</span><span class="lb">פרק שלישי — מה העור מרגיש</span><span class="pg">P. 08</span></div>
+<div class="chap rv"><span class="num">III</span><span class="lb">פרק שלישי — הטקס</span><span class="pg">P. 08</span></div>
 <div class="ch3-intro rv">
-<h2 class="h2" id="ch3-t">לא הבטחות.
-תחושה.</h2>
-<p>ככה העור מגיב כשנותנים לו בדיוק את מה שהוא צריך, ולא יותר מזה.</p>
+<h2 class="h2" id="ch3-t">שלושה רגעים.
+עור אחר.</h2>
+<p>הפילינג והחמאה נבנו לעבוד יחד. ככה מקבלים מהם הכי הרבה.</p>
 </div>
 <ol class="idx">
-<li class="rv"><span class="idx-n">i.</span><h3 class="idx-t">לחות שנשארת</h3><p class="idx-p">שכבת לחות עמוקה שממשיכה לעבוד גם שעות אחרי המריחה.</p><img class="idx-img ph" src="img/swatch-800.jpg" alt="" loading="lazy"></li>
-<li class="rv"><span class="idx-n">ii.</span><h3 class="idx-t">מרקם מעודן</h3><p class="idx-p">העור מרגיש חלק ואחיד יותר, יום אחרי יום.</p><img class="idx-img ph" src="img/handsjar-800.jpg" alt="" loading="lazy"></li>
-<li class="rv"><span class="idx-n">iii.</span><h3 class="idx-t">זוהר שקט</h3><p class="idx-p">לא ברק, זוהר. כזה שמגיע מבפנים ולא נעלם עד הערב.</p><img class="idx-img ph" src="img/oilskin-800.jpg" alt="" loading="lazy"></li>
-<li class="rv"><span class="idx-n">iv.</span><h3 class="idx-t">מחסום מחוזק</h3><p class="idx-p">תמיכה בשכבת ההגנה הטבעית של העור מול יובש, שמש ועיר.</p><img class="idx-img ph" src="img/jarshadow-800.jpg" alt="" loading="lazy"></li>
+<li class="rv"><span class="idx-n">i.</span><h3 class="idx-t">פילינג<small>Body Scrub · 250 ml</small></h3><p class="idx-p">במקלחת, על עור רטוב. עסי בתנועות סיבוביות עדינות, במיוחד במרפקים, בברכיים ובכפות הרגליים.</p><img class="idx-img" src="img/watermelon-sm.jpg" alt="" loading="lazy"></li>
+<li class="rv"><span class="idx-n">ii.</span><h3 class="idx-t">שטיפה<small>Rinse</small></h3><p class="idx-p">שטפי במים פושרים וטפחי קלות במגבת. העור צריך להישאר מעט לח.</p><img class="idx-img" src="img/lemon-sm.jpg" alt="" loading="lazy"></li>
+<li class="rv"><span class="idx-n">iii.</span><h3 class="idx-t">חמאה<small>Body Butter · 200 g</small></h3><p class="idx-p">מרחי שכבה דקה על העור הלח, עד שהיא נספגת. כמות קטנה מספיקה לכל הגוף.</p><img class="idx-img" src="img/coconut-sm.jpg" alt="" loading="lazy"></li>
+<li class="rv"><span class="idx-n">iv.</span><h3 class="idx-t">הריח נשאר<small>Éclat</small></h3><p class="idx-p">העור רך, והריח מלווה אותך עוד שעות אחרי. זה כל הטקס.</p><img class="idx-img" src="img/cherry-sm.jpg" alt="" loading="lazy"></li>
 </ol>
 </div>
 </section>
 
-<!-- CH IV · INGREDIENTS -->
-<section class="ch4" id="ingredients" aria-labelledby="ch4-t">
+<!-- CH IV · GIFT -->
+<section class="ch4" id="gift" aria-labelledby="ch4-t">
 <div class="wrap">
-<div class="chap rv"><span class="num">IV</span><span class="lb">פרק רביעי — רכיבים ואיכות</span><span class="pg">P. 10</span></div>
+<div class="chap rv"><span class="num">IV</span><span class="lb">פרק רביעי — מארז המתנה</span><span class="pg">P. 10</span></div>
 <div class="ch4-grid">
 <div class="ch4-list">
-<h2 class="h2 rv" id="ch4-t">מה שבפנים.
-ומה שלא.</h2>
-<ul class="ing">
-<li class="rv"><span class="ing-n">01</span><span class="ing-name">שמן ורדים</span><span class="ing-lat">Rosa Damascena</span><span class="ing-d">מזוקק בעדינות ומרכך את העור, עם ניחוח טבעי ושקט.</span></li>
-<li class="rv"><span class="ing-n">02</span><span class="ing-name">סקוואלן צמחי</span><span class="ing-lat">Olive Squalane</span><span class="ing-d">קל, נספג מיד, ומשאיר את העור רך בלי שכבה שומנית.</span></li>
-<li class="rv"><span class="ing-n">03</span><span class="ing-name">חומצה היאלורונית</span><span class="ing-lat">Hyaluronic Acid</span><span class="ing-d">מושכת לחות ושומרת עליה בתוך העור לאורך כל היום.</span></li>
-<li class="rv"><span class="ing-n">04</span><span class="ing-name">ניאצינמיד</span><span class="ing-lat">Niacinamide</span><span class="ing-d">תורם למראה אחיד ולמרקם מעודן יותר.</span></li>
-<li class="rv"><span class="ing-n">05</span><span class="ing-name">חמאת שיאה</span><span class="ing-lat">Butyrospermum Parkii</span><span class="ing-d">מזינה, עוטפת, ומחזקת את שכבת ההגנה של העור.</span></li>
+<h2 class="h2 rv" id="ch4-t">מוכן
+להיפתח.</h2>
+<ul class="box-list">
+<li class="rv"><span class="bl-n">01</span><span class="bl-name">פילינג גוף</span><span class="bl-d">צנצנת 250 מ״ל, בצבע ובריח של הקולקציה.</span></li>
+<li class="rv"><span class="bl-n">02</span><span class="bl-name">חמאת גוף</span><span class="bl-d">צנצנת 200 גרם, מרקם עשיר וקטיפתי.</span></li>
+<li class="rv"><span class="bl-n">03</span><span class="bl-name">קופסה שקופה</span><span class="bl-d">כדי שהמתנה תיראה יפה עוד לפני שפותחים אותה.</span></li>
+<li class="rv"><span class="bl-n">04</span><span class="bl-name">נייר משי בצבע הריח</span><span class="bl-d">ירוק ללימון, ורוד לאבטיח ולדובדבן, סגול ללבנדר ושמנת לקוקוס.</span></li>
 </ul>
+<div class="ch4-cta rv">
+<a class="btn" href="#scents">לבחירת מארז <span aria-hidden="true">←</span></a>
+<a class="ul" href="https://www.instagram.com/eclat.de.belleza/" target="_blank" rel="noopener">הזמנה בהודעה באינסטגרם</a>
+</div>
 </div>
 <figure class="ch4-fig rv-img">
-<img class="ph" src="img/swatch-1600.jpg" srcset="img/swatch-800.jpg 800w, img/swatch-1600.jpg 1600w" sizes="(min-width:1000px) 38vw, 100vw" alt="מריחת קרם לבנה על רקע בהיר" loading="lazy">
-<figcaption class="cap"><span>המרקם של Crème Absolue, מקרוב.</span><span class="latin">Texture — N°02</span></figcaption>
+<img src="img/lemon.jpg" srcset="img/lemon-sm.jpg 645w, img/lemon.jpg 1290w" sizes="(min-width:1000px) 38vw, 100vw" alt="מארז Lemon &amp; Mint בקופסה שקופה עם פרוסות לימון ונענע" loading="lazy">
+<figcaption class="cap"><span>המארז, כפי שהוא מגיע.</span><span class="latin">Lemon &amp; Mint</span></figcaption>
 </figure>
-<div class="qual">
-<div class="rv"><span class="q-t">מנות קטנות</span><p class="q-p">כל אצווה מיוצרת בכמות מוגבלת, כדי שתגיע אלייך טרייה.</p></div>
-<div class="rv"><span class="q-t">בלי מה שמיותר</span><p class="q-p">בלי בישום סינתטי ובלי חומרי מילוי. רק רכיבים שיש להם תפקיד.</p></div>
-<div class="rv"><span class="q-t">זכוכית ומתכת</span><p class="q-p">אריזות שנועדו להישאר על המדף, ולא להיזרק אחרי חודש.</p></div>
-</div>
 </div>
 </div>
 </section>
@@ -553,18 +557,18 @@ h1,h2,h3{margin:0;font-weight:300}
 <div class="let-grid">
 <div class="let-body rv">
 <span class="let-mark" aria-hidden="true">”</span>
-<blockquote class="let-q" id="let-q" aria-live="polite">לא חשבתי שקרם יכול לשנות את הבוקר שלי. העור מרגיש רגוע ושקט, כאילו סוף סוף נח.</blockquote>
+<blockquote class="let-q" id="let-q" aria-live="polite">[ציטוט אמיתי של לקוחה: למשל, מה היא הרגישה אחרי השימוש הראשון במארז]</blockquote>
 <div class="let-foot">
-<div class="let-who"><span id="let-name">[שם לקוחה]</span><span class="let-prod" id="let-prod">Crème Absolue</span></div>
+<div class="let-who"><span id="let-name">[שם לקוחה]</span><span class="let-prod" id="let-prod">Coconut &amp; Vanilla</span></div>
 <div class="let-ctl">
 <button class="circ" type="button" id="let-prev" aria-label="המכתב הקודם"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
-<span class="let-idx" id="let-idx">01 / 03</span>
+<span class="sc-idx" id="let-idx">01 / 03</span>
 <button class="circ" type="button" id="let-next" aria-label="המכתב הבא"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
 </div>
 </div>
 </div>
 <figure class="let-fig rv-img">
-<img class="ph" src="img/handsjar-800.jpg" srcset="img/handsjar-800.jpg 800w, img/handsjar-1600.jpg 1600w" sizes="(min-width:1000px) 30vw, 100vw" alt="ידיים מחזיקות צנצנת קרם פתוחה" loading="lazy">
+<img src="img/watermelon-sm.jpg" srcset="img/watermelon-sm.jpg 645w, img/watermelon.jpg 1290w" sizes="(min-width:1000px) 30vw, 100vw" alt="מארז Watermelon עם פרוסות אבטיח" loading="lazy">
 </figure>
 </div>
 </div>
@@ -572,29 +576,28 @@ h1,h2,h3{margin:0;font-weight:300}
 
 <!-- FINAL -->
 <section class="final grain" aria-labelledby="final-t">
-<figure class="final-fig rv-img"><img class="ph" src="img/eucalyptus-1600.jpg" srcset="img/eucalyptus-800.jpg 800w, img/eucalyptus-1600.jpg 1600w" sizes="(min-width:1000px) 50vw, 100vw" alt="שמן פנים זהוב בבקבוק טפטפת" loading="lazy"></figure>
+<figure class="final-fig rv-img"><img src="img/cherry.jpg" srcset="img/cherry-sm.jpg 645w, img/cherry.jpg 1290w" sizes="(min-width:1000px) 50vw, 100vw" alt="מארז Cherry &amp; Vanilla עם דובדבנים ופרחים לבנים" loading="lazy"></figure>
 <div class="final-copy">
-<span class="eyebrow rv">FIN — LE RITUEL COMMENCE</span>
-<h2 class="final-h rv" id="final-t">הטקס שלך
-מתחיל הערב.</h2>
-<p class="final-p rv">שלושה צעדים, עשר דקות, ועור שמרגיש אחרת בבוקר. אפשר להתחיל מהסרום, או לבחור את הערכה המלאה.</p>
+<span class="eyebrow rv">YOUR SKIN DESERVES A LITTLE LUXURY</span>
+<h2 class="final-h rv" id="final-t">רגע קטן
+של יוקרה.</h2>
+<p class="final-p rv">בחרי ריח, או שלחי לנו הודעה ונעזור לך להרכיב מארז מתנה.</p>
 <div class="hero-cta rv">
-<a class="btn" href="#collection">לבחירת הטקס <span aria-hidden="true">←</span></a>
-<a class="ul" href="#top">ייעוץ אישי חינם <span class="ar" aria-hidden="true">←</span></a>
+<a class="btn" href="#scents">לבחירת הריח <span aria-hidden="true">←</span></a>
 </div>
+<a class="ig rv" href="https://www.instagram.com/eclat.de.belleza/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"></circle></svg>@eclat.de.belleza</a>
 </div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
 <footer class="ft grain">
 <div class="wrap">
 <div class="ft-grid">
 <div class="ft-news">
-<span class="eyebrow">LETTRES DU STUDIO</span>
-<h2 class="ft-h" style="margin-top:14px">פעם בחודש. לא יותר.</h2>
-<p class="ft-p">השקות, טקסים ומחשבות על טיפוח, ישר לתיבה שלך.</p>
+<span class="eyebrow">LETTRES — ÉCLAT DE BELLEZA</span>
+<h2 class="ft-h">ריח חדש? את תדעי ראשונה.</h2>
+<p class="ft-p">השקות, מארזים מיוחדים והפתעות קטנות, ישר לתיבה שלך.</p>
 <form class="ft-form" id="ft-form" novalidate>
 <label for="ft-email">כתובת אימייל</label>
 <input id="ft-email" type="email" placeholder="name@example.com" autocomplete="email" required>
@@ -603,15 +606,15 @@ h1,h2,h3{margin:0;font-weight:300}
 <p class="ft-msg" id="ft-msg" aria-live="polite"></p>
 </div>
 <div class="ft-cols">
-<div class="ft-c"><span class="ft-ct">COLLECTION</span><a href="#collection">סרומים</a><a href="#collection">קרמים</a><a href="#collection">שמנים</a><a href="#collection">ערכות מתנה</a></div>
-<div class="ft-c"><span class="ft-ct">SERVICE</span><a href="#top">משלוחים והחזרות</a><a href="#top">ייעוץ אישי</a><a href="#top">שאלות נפוצות</a><a href="#top">יצירת קשר</a></div>
-<div class="ft-c"><span class="ft-ct">MAISON</span><a href="#manifesto">הסטודיו</a><a href="#ingredients">רכיבים</a><a href="#top">Instagram</a></div>
+<div class="ft-c"><span class="ft-ct">SCENTS</span><a href="#scents" data-goto="lemon">Lemon &amp; Mint</a><a href="#scents" data-goto="watermelon">Watermelon</a><a href="#scents" data-goto="lavender">Lavender &amp; Vanilla</a><a href="#scents" data-goto="coconut">Coconut &amp; Vanilla</a><a href="#scents" data-goto="cherry">Cherry &amp; Vanilla</a></div>
+<div class="ft-c"><span class="ft-ct">SHOP</span><a href="#gift">מארזי מתנה</a><a href="#ritual">איך משתמשים</a><a href="https://www.instagram.com/eclat.de.belleza/" target="_blank" rel="noopener">הזמנה בהודעה</a></div>
+<div class="ft-c"><span class="ft-ct">MAISON</span><a href="#story">הסיפור</a><a href="https://www.instagram.com/eclat.de.belleza/" target="_blank" rel="noopener">Instagram</a></div>
 </div>
 </div>
 </div>
-<p class="ft-big" aria-hidden="true">Aurèle</p>
+<p class="ft-big" aria-hidden="true">Éclat de belleza</p>
 <div class="wrap">
-<div class="ft-bottom"><span>© 2026 AURÈLE. כל הזכויות שמורות. צילומים: Unsplash.</span><nav aria-label="משפטי"><a href="#top">תנאי שימוש</a><a href="#top">פרטיות</a><a href="#top">נגישות</a></nav></div>
+<div class="ft-bottom"><span>© 2026 Éclat de belleza · Natural Body Care</span><nav aria-label="משפטי"><a href="#top">תנאי שימוש</a><a href="#top">פרטיות</a><a href="#top">נגישות</a></nav></div>
 </div>
 </footer>
 
@@ -620,9 +623,69 @@ h1,h2,h3{margin:0;font-weight:300}
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
+  var root=document.documentElement;
   var supportsView=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()'));
 
-  /* header + progress fallback */
+  /* ---------- scents ---------- */
+  var S=[
+    {id:'coconut',en:'Coconut & Vanilla',he:'קוקוס ווניל',scrub:'Coconut & Vanilla',butter:'Coconut & Vanilla',
+     d:'קרמי, חם ועוטף. קוקוס ווניל שמזכירים חופשה, בכל מקלחת. הריח הכי רך באוסף.',
+     bg:'#E9D6C4',ink:'#4a3426',acc:'#9a6b4c',soft:'#F3E7DA',dot:'#EAD3BD'},
+    {id:'cherry',en:'Cherry & Vanilla',he:'דובדבן ווניל',scrub:'Cherry & Vanilla',butter:'Vanilla Coconut',
+     d:'שובב ומתקתק. פילינג דובדבן ווניל, יחד עם חמאת וניל וקוקוס רכה.',
+     bg:'#ECC3C1',ink:'#5b1f27',acc:'#9e2a38',soft:'#F5DCDA',dot:'#E79AA4'},
+    {id:'watermelon',en:'Watermelon',he:'אבטיח',scrub:'Watermelon',butter:'Watermelon',
+     d:'מתוק ועסיסי כמו יום קיץ. ריח של אבטיח קר, ועור רך עד הערב.',
+     bg:'#F0BDB6',ink:'#621d24',acc:'#c2414b',soft:'#F8D9D4',dot:'#F07F86'},
+    {id:'lavender',en:'Lavender & Vanilla',he:'לבנדר ווניל',scrub:'Lavender & Vanilla',butter:'Lavender & Vanilla',
+     d:'רגוע ועוטף. לבנדר עדין עם וניל חם, לטקס של סוף היום.',
+     bg:'#DCCBE5',ink:'#3c2a50',acc:'#7a569a',soft:'#ECE2F2',dot:'#B79BD1'},
+    {id:'lemon',en:'Lemon & Mint',he:'לימון ונענע',scrub:'Lemon & Mint',butter:'Lemon & Mint',
+     d:'רענן ומעורר. לימון עסיסי ונענע קרירה, לבוקר שמתחיל באנרגיה.',
+     bg:'#DDE5C6',ink:'#2e3a1d',acc:'#6a8a33',soft:'#ECF1DE',dot:'#B9CF8E'}
+  ];
+  var cur=0,tabs=$('tabs');
+  S.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='tab';b.setAttribute('role','tab');b.id='tab-'+s.id;b.setAttribute('aria-controls','sc-panel');
+    b.innerHTML='<span class="dot" style="background:'+s.dot+'"></span>'+s.he;
+    b.addEventListener('click',function(){setScent(i,true);});
+    tabs.appendChild(b);
+  });
+  tabs.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){setScent(cur+1,true);tabs.children[cur].focus();e.preventDefault();}
+    if(e.key==='ArrowRight'){setScent(cur-1,true);tabs.children[cur].focus();e.preventDefault();}
+  });
+  function setScent(i,animate){
+    i=(i+S.length)%S.length;cur=i;var s=S[i];
+    root.style.setProperty('--s-bg',s.bg);root.style.setProperty('--s-ink',s.ink);
+    root.style.setProperty('--s-acc',s.acc);root.style.setProperty('--s-soft',s.soft);
+    Array.prototype.forEach.call(tabs.children,function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;});
+    $('sc-panel').setAttribute('aria-labelledby','tab-'+s.id);
+    var sw=document.querySelectorAll('.scents .swap'),img=$('sc-img');
+    function apply(){
+      $('sc-name').textContent=s.en;$('sc-he').textContent=s.he;$('sc-d').textContent=s.d;
+      $('sc-scrub-l').textContent='Body Scrub · '+s.scrub;$('sc-butter-l').textContent='Body Butter · '+s.butter;
+      $('sc-num').textContent='N°0'+(i+1);$('sc-idx').textContent='0'+(i+1)+' / 0'+S.length;
+      img.srcset='img/'+s.id+'-sm.jpg 645w, img/'+s.id+'.jpg 1290w';img.src='img/'+s.id+'.jpg';
+      img.alt='מארז '+s.en+': פילינג גוף וחמאת גוף בקופסה שקופה';
+      sw.forEach(function(el){el.classList.remove('out');});img.classList.remove('out');
+    }
+    if(animate){var t=tabs.children[i];tabs.scrollTo({left:t.offsetLeft-(tabs.clientWidth-t.offsetWidth)/2,behavior:'smooth'});}
+    if(animate){sw.forEach(function(el){el.classList.add('out');});img.classList.add('out');setTimeout(apply,380);}else apply();
+  }
+  $('sc-next').addEventListener('click',function(){setScent(cur+1,true);});
+  $('sc-prev').addEventListener('click',function(){setScent(cur-1,true);});
+  document.querySelectorAll('[data-goto]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      var k=S.findIndex(function(s){return s.id===el.dataset.goto;});
+      if(k>-1){setScent(k,true);}
+      if(el.tagName==='BUTTON'){$('scents').scrollIntoView({behavior:'smooth'});}
+    });
+  });
+  setScent(0,false);
+
+  /* ---------- header + progress ---------- */
   var hd=$('hd'),hero=document.querySelector('.hero'),lastY=0,ticking=false,prog=document.querySelector('.prog');
   function onScroll(){
     var y=window.scrollY,h=hero.offsetHeight-90;
@@ -635,7 +698,7 @@ h1,h2,h3{margin:0;font-weight:300}
   window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(onScroll);ticking=true;}},{passive:true});
   onScroll();
 
-  /* mobile menu */
+  /* ---------- mobile menu ---------- */
   var mnav=$('mnav'),openB=$('menu-open');
   function menu(open){
     mnav.classList.toggle('open',open);document.body.classList.toggle('menu',open);
@@ -647,53 +710,40 @@ h1,h2,h3{margin:0;font-weight:300}
   mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu(false);});});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mnav.classList.contains('open'))menu(false);});
 
-  /* collection rail */
-  var rail=$('rail'),bar=$('rail-bar');
-  function step(){var c=rail.querySelector('.card');return c?c.getBoundingClientRect().width+24:400;}
-  /* RTL: moving toward the end means negative scrollLeft */
-  $('rail-next').addEventListener('click',function(){rail.scrollBy({left:-step(),behavior:'smooth'});});
-  $('rail-prev').addEventListener('click',function(){rail.scrollBy({left:step(),behavior:'smooth'});});
-  function railBar(){
-    var max=rail.scrollWidth-rail.clientWidth;if(max<=0){bar.style.width='100%';return;}
-    var p=Math.abs(rail.scrollLeft)/max;var w=rail.clientWidth/rail.scrollWidth*100;
-    bar.style.width=w+'%';bar.style.transform='translateX('+(-p*(100-w)/w*100)+'%)';
-  }
-  rail.addEventListener('scroll',function(){requestAnimationFrame(railBar);},{passive:true});
-  window.addEventListener('resize',railBar);railBar();
-
-  /* add to cart */
-  var count=0,toastT;
+  /* ---------- cart ---------- */
+  var count=0,toastT,names={scrub:'פילינג גוף',butter:'חמאת גוף',duo:'המארז הזוגי'};
   document.querySelectorAll('.add').forEach(function(b){
-    var orig=b.innerHTML,name=b.closest('.card').querySelector('.card-h').textContent;
+    var orig=b.innerHTML;
     b.addEventListener('click',function(){
-      count++;var n=$('cart-n');n.textContent=count;n.classList.add('bump');setTimeout(function(){n.classList.remove('bump');},400);
-      b.classList.add('added');b.innerHTML='נוסף לסל <span aria-hidden="true">✓</span>';b.disabled=true;
-      setTimeout(function(){b.classList.remove('added');b.innerHTML=orig;b.disabled=false;},2200);
-      $('toast-t').textContent=name+' נוסף לסל';var t=$('toast');t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},2600);
+      count+=b.dataset.kind==='duo'?2:1;var n=$('cart-n');n.textContent=count;n.classList.add('bump');setTimeout(function(){n.classList.remove('bump');},400);
+      b.classList.add('added');b.innerHTML='נוסף לסל ✓';b.disabled=true;
+      setTimeout(function(){b.classList.remove('added');b.innerHTML=orig;b.disabled=false;},2000);
+      $('toast-t').textContent=names[b.dataset.kind]+' · '+S[cur].he+' נוסף לסל';
+      var t=$('toast');t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},2600);
     });
   });
 
-  /* letters */
-  var list=[
-    {q:'לא חשבתי שקרם יכול לשנות את הבוקר שלי. העור מרגיש רגוע ושקט, כאילו סוף סוף נח.',who:'[שם לקוחה]',p:'Crème Absolue'},
-    {q:'הסרום הפך לרגע הקבוע שלי בערב. המרקם, הריח העדין, התחושה למחרת. הכול מדויק.',who:'[שם לקוחה]',p:'Sérum de Nuit'},
-    {q:'קניתי בפעם הראשונה בגלל האריזה. אני ממשיכה לקנות בגלל מה שקורה לעור שלי.',who:'[שם לקוחה]',p:'Huile Précieuse'}
+  /* ---------- letters ---------- */
+  var L=[
+    {q:'[ציטוט אמיתי של לקוחה: למשל, מה היא הרגישה אחרי השימוש הראשון במארז]',who:'[שם לקוחה]',p:'Coconut & Vanilla'},
+    {q:'[ציטוט אמיתי של לקוחה: למשל, על הריח שנשאר על העור]',who:'[שם לקוחה]',p:'Watermelon'},
+    {q:'[ציטוט אמיתי של לקוחה: למשל, על מארז שקיבלה או נתנה במתנה]',who:'[שם לקוחה]',p:'Lavender & Vanilla'}
   ],li=0;
   function show(n){
-    li=(n+list.length)%list.length;var q=$('let-q');q.style.opacity=0;
-    setTimeout(function(){q.textContent=list[li].q;$('let-name').textContent=list[li].who;$('let-prod').textContent=list[li].p;$('let-idx').textContent='0'+(li+1)+' / 0'+list.length;q.style.opacity=1;},300);
+    li=(n+L.length)%L.length;var q=$('let-q');q.style.opacity=0;
+    setTimeout(function(){q.textContent=L[li].q;$('let-name').textContent=L[li].who;$('let-prod').textContent=L[li].p;$('let-idx').textContent='0'+(li+1)+' / 0'+L.length;q.style.opacity=1;},300);
   }
   $('let-next').addEventListener('click',function(){show(li+1);});
   $('let-prev').addEventListener('click',function(){show(li-1);});
 
-  /* newsletter */
+  /* ---------- newsletter ---------- */
   $('ft-form').addEventListener('submit',function(e){
     e.preventDefault();var inp=$('ft-email'),m=$('ft-msg');
     if(!inp.checkValidity()){m.textContent='נראה שכתובת האימייל לא מלאה. אפשר לבדוק שוב?';inp.focus();return;}
-    m.textContent='תודה. המכתב הראשון בדרך אלייך.';inp.value='';
+    m.textContent='תודה! נעדכן אותך ראשונה.';inp.value='';
   });
 
-  /* reveal fallback for browsers without scroll-driven animations */
+  /* ---------- reveal fallback ---------- */
   if(!supportsView&&'IntersectionObserver' in window){
     var els=document.querySelectorAll('.rv,.rv-img');
     els.forEach(function(el){el.classList.add('io-hide');});
