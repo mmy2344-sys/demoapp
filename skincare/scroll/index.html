@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Éclat de belleza · חמישה ריחות, תיבה אחת שלך</title>
+<meta name="description" content="פילינג גוף וחמאת גוף בחמישה ריחות. בחרי שניים, והתיבה שלך מוכנה למשלוח.">
+<meta name="theme-color" content="#B98A77">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23B98A77'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%23F7EEE6' font-family='Georgia' font-style='italic'>É</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&amp;family=Frank+Ruhl+Libre:wght@300;400&amp;display=swap">
+<link rel="preload" as="image" href="../img/hero-plate.jpg">
+<link rel="preload" as="image" href="../img/hero-box.webp">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+:root{
+  --sc-canvas:#B98A77;   --sc-surface:#F4E7DD;
+  --sc-ink:#3A2420;      --sc-ink-soft:#6E4B43;
+  --sc-accent:#6B4743;   --sc-accent-ink:#F7EEE6;
+  --sc-font-display:"Cormorant Garamond",Georgia,serif;
+  --sc-font-text:"Assistant",system-ui,sans-serif;
+  --he-serif:"Frank Ruhl Libre",Georgia,serif;
+  --sc-shadow-color:10 35% 18%;
+  --ground:#B98A77;
+}
+body{font-family:var(--sc-font-text)}
+a{color:inherit}
+.latin{font-family:var(--sc-font-display);direction:ltr;unicode-bidi:isolate}
+
+/* ---------- chrome: the index of objects ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding-inline:var(--sc-gutter);color:var(--sc-ink);transition:background-color .5s var(--sc-ease-out)}
+.bar.is-solid{background:color-mix(in oklab,var(--sc-surface) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.bar__mark{font-family:var(--sc-font-display);font-size:22px;white-space:nowrap;text-decoration:none;direction:ltr}
+.bar__mark i{font-style:italic}
+.index{display:none;gap:4px;list-style:none;margin:0;padding:0}
+.index a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:999px;font-size:14px;text-decoration:none;transition:background-color .4s var(--sc-ease-out)}
+.index a:hover,.index a[aria-current="true"]{background:color-mix(in oklab,var(--sc-ink) 9%,transparent)}
+.index i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.index b{font-family:var(--sc-font-display);font-weight:400;font-size:15px;direction:ltr}
+.trayBtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--sc-ink);color:var(--sc-accent-ink);font-size:14px;font-weight:600;border:0;cursor:pointer;white-space:nowrap}
+.trayBtn b{font-family:var(--sc-font-display);font-weight:500;font-size:16px;direction:ltr}
+
+/* ---------- 1 · HERO: four planes ---------- */
+.hero [data-sc-stage]{background:var(--ground);overflow:hidden}
+.geo{position:absolute;inset:190px 0 auto 0;height:56svh}
+.plane{will-change:transform}
+.plane img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.plane--plate{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent);transform:translate3d(0,calc(var(--sc-p,0) * -36px),0) scale(calc(1.04 - var(--sc-p,0) * .03))}
+.plane--box{z-index:2;transform:translate3d(0,calc(var(--sc-p,0) * -120px),0) scale(calc(1 + var(--sc-p,0) * .07)) rotate(calc(-1.6deg + var(--sc-p,0) * 1.6deg));transform-origin:50% 80%;filter:drop-shadow(0 26px 30px hsl(10 40% 20% / .32))}
+.leaves{position:absolute;inset:-12% -10%;pointer-events:none;mix-blend-mode:multiply;opacity:.5;transform:translate3d(calc(var(--sc-p,0) * -60px),calc(var(--sc-p,0) * -260px),0);filter:blur(10px)}
+.hero-title{position:absolute;z-index:1;inset:auto var(--sc-gutter) auto var(--sc-gutter);top:76px;margin:0;font-family:var(--sc-font-display);font-style:italic;font-weight:300;font-size:clamp(58px,17vw,96px);line-height:.86;letter-spacing:-.02em;color:#F7EEE6;text-align:center;direction:ltr;text-shadow:0 2px 24px hsl(10 40% 25% / .25);transform:translate3d(0,calc(var(--sc-p,0) * -50px),0);opacity:calc(1 - var(--sc-p,0) * .5)}
+.hero-title span{display:block;font-size:.2em;font-style:normal;font-weight:500;letter-spacing:.3em;margin-top:.6em;color:#F7EEE6}
+.objlabel{position:absolute;z-index:3;inset:auto var(--sc-gutter) 28px var(--sc-gutter);transform:translate3d(0,calc(var(--sc-p,0) * -24px),0)}
+
+/* the label schema: identical everywhere, including the close */
+.label{background:color-mix(in oklab,#FBF5EF 92%,transparent);color:var(--sc-ink);padding:18px 20px 16px;box-shadow:var(--sc-e2);max-width:420px}
+.label__no{font-family:var(--sc-font-display);font-size:15px;letter-spacing:.12em;color:var(--sc-ink-soft);direction:ltr;text-align:right;display:block}
+.label__name{font-family:var(--sc-font-display);font-style:italic;font-size:32px;line-height:1.02;margin:2px 0 0;font-weight:400;direction:ltr;text-align:right}
+.label__he{font-family:var(--he-serif);font-size:17px;margin-top:2px;display:block}
+.label dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--sc-hairline-strong);font-size:14px}
+.label dt{color:var(--sc-ink-soft)}
+.label dd{margin:0}
+.label__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.put{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in oklab,var(--sc-ink) 35%,transparent);background:transparent;cursor:pointer;font-size:14px;transition:background-color .35s var(--sc-ease-out),color .35s var(--sc-ease-out),border-color .35s var(--sc-ease-out)}
+.put:hover{border-color:var(--sc-ink)}
+.put[aria-pressed="true"]{background:var(--sc-ink);color:var(--sc-accent-ink);border-color:var(--sc-ink)}
+.put .jar{width:16px;height:16px}
+
+/* mini jar, drawn in each scent's own lid and fill colours */
+.jar{position:relative;display:inline-block;width:34px;height:34px;flex:none}
+.jar::before{content:"";position:absolute;inset:0 6% 64% 6%;border-radius:3px 3px 1px 1px;background:var(--lid,#ccc);box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.jar::after{content:"";position:absolute;inset:38% 10% 0 10%;border-radius:2px 2px 6px 6px;background:var(--fill,#eee);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+
+/* ---------- 2 · COLLECTION: the room ---------- */
+.room [data-sc-stage]{background:var(--room,#E9D6C4);transition:background-color .2s linear;overflow:hidden}
+.room__flip{position:absolute;inset:0;transform:scaleX(-1);display:flex;align-items:center;justify-content:flex-start;direction:ltr}
+.rail{display:flex;align-items:center;gap:clamp(28px,4vw,72px);padding-inline:var(--sc-gutter);width:max-content}
+.rail>*{transform:scaleX(-1);direction:rtl}
+.rail__lead{width:min(78vw,440px);display:flex;flex-direction:column;gap:18px}
+.rail__lead h2{margin:0;font-family:var(--he-serif);font-weight:300;font-size:clamp(46px,6vw,96px);line-height:.96;letter-spacing:-.01em}
+.rail__lead p{margin:0;font-size:17px;line-height:1.7;color:var(--sc-ink-soft);max-width:34ch}
+.obj{display:flex;flex-direction:column;gap:10px;width:max(250px,calc(38svh * 1290 / 1749))}
+.obj figure{margin:0;position:relative}
+.obj__img{width:100%;height:auto;aspect-ratio:1290/1749;object-fit:cover;box-shadow:var(--sc-e3)}
+.obj .label{max-width:none;padding:14px 16px 12px}
+.obj .label__name{font-size:26px}
+.obj .label .lx{display:none}
+.obj .label dl{grid-template-columns:auto 1fr;font-size:13px;gap:4px 12px;margin-top:10px;padding-top:10px}
+.rail__note{width:min(70vw,360px);display:flex;flex-direction:column;gap:14px}
+.rail__note p{margin:0;font-family:var(--he-serif);font-size:clamp(26px,2.6vw,38px);line-height:1.2;font-weight:300}
+.rail__note a{align-self:flex-start}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;background:var(--sc-ink);color:var(--sc-accent-ink);text-decoration:none;font-weight:600;font-size:15px}
+
+/* ---------- the tray (signature) ---------- */
+.tray{position:fixed;z-index:55;left:var(--sc-gutter);bottom:18px;display:flex;align-items:center;gap:14px;padding:10px 14px 10px 18px;background:#FBF5EF;color:var(--sc-ink);box-shadow:var(--sc-e3);border-radius:4px;transform:translateY(calc(100% + 30px));transition:transform .7s var(--sc-ease-drawer)}
+.tray.is-on{transform:none}
+.tray__slots{display:flex;gap:10px}
+.slot{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:6px 6px 4px;border:1px dashed color-mix(in oklab,var(--sc-ink) 30%,transparent);border-radius:4px;background:none;cursor:pointer;font-size:11px;color:var(--sc-ink-soft)}
+.slot.is-full{border-style:solid;border-color:transparent;background:color-mix(in oklab,var(--sc-ink) 6%,transparent);color:var(--sc-ink)}
+.slot .jar{opacity:.25}.slot.is-full .jar{opacity:1;animation:drop .6s var(--sc-ease-out)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.tray__txt{display:flex;flex-direction:column;font-size:13px;line-height:1.35;max-width:180px}
+.tray__txt b{font-family:var(--he-serif);font-weight:400;font-size:16px}
+.tray a{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+
+/* ---------- 3 · RITUAL ---------- */
+.ritual{background:#F4E7DD;color:var(--sc-ink)}
+.ritual__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.ritual h2{margin:0;font-family:var(--he-serif);font-weight:300;font-size:clamp(44px,6vw,92px);line-height:.98}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--sc-hairline-strong)}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--sc-hairline-strong)}
+.steps .n{font-family:var(--sc-font-display);font-style:italic;font-size:30px;line-height:1;color:var(--sc-ink-soft)}
+.steps h3{margin:0;font-family:var(--he-serif);font-weight:400;font-size:24px}
+.steps h3 small{font-family:var(--sc-font-display);font-style:italic;font-size:16px;color:var(--sc-ink-soft);margin-right:12px;direction:ltr;unicode-bidi:isolate}
+.steps p{grid-column:2;margin:0;font-size:16px;line-height:1.7;color:#5a3d36}
+
+/* ---------- 4 · THE BOX ---------- */
+.boxact{background:#DDE5C6;color:#2e3a1d}
+.boxact__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:end}
+.boxact figure{margin:0}
+.boxact figure img{width:100%;height:auto;aspect-ratio:1290/1749;object-fit:cover;box-shadow:0 30px 60px -30px rgba(30,40,10,.5)}
+.boxact h2{margin:0 0 18px;font-family:var(--he-serif);font-weight:300;font-size:clamp(40px,5vw,80px);line-height:1}
+.boxact .label{--sc-hairline-strong:rgba(46,58,29,.22);color:#2e3a1d}
+.boxact .label dt{color:#55663a}
+
+/* ---------- 5 · CLOSE: the inquiry plate ---------- */
+.close{background:var(--sc-canvas);color:var(--sc-ink);min-height:100svh;display:flex;flex-direction:column}
+.close__in{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center;padding-block:96px 48px}
+.close h2{margin:0;font-family:var(--he-serif);font-weight:300;font-size:clamp(44px,6vw,96px);line-height:.98;color:#F7EEE6}
+.close p.lead{margin:16px 0 0;font-size:17px;line-height:1.7;color:#F7EEE6;max-width:36ch}
+.plate{max-width:520px}
+.plate .label__name{font-size:34px}
+.plate__send{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.plate__msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--sc-ink)}
+.plate__empty{color:var(--sc-ink-soft);font-style:italic}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:20px var(--sc-gutter) 28px;border-top:1px solid color-mix(in oklab,#F7EEE6 30%,transparent);font-size:13px;color:#F7EEE6}
+.foot a{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+  .obj .label .lx{display:block}
+  .bar{height:72px}
+  .index{display:flex}
+  .geo{inset:0 auto 0 0;width:54vw;height:100%}
+  .plane--plate{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 22%),linear-gradient(0deg,transparent 0,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,transparent 0,#000 22%),linear-gradient(0deg,transparent 0,#000 12%);mask-composite:intersect}
+  .plane img{object-position:50% 50%}
+  .hero-title{top:auto;bottom:40%;inset-inline:auto;right:var(--sc-gutter);left:auto;width:auto;text-align:left;font-size:clamp(96px,10vw,190px);transform:translate3d(calc(var(--sc-p,0) * 40px),calc(var(--sc-p,0) * -40px),0)}
+  .hero-title span{font-size:.18em;margin-top:.9em}
+  .objlabel{inset:auto var(--sc-gutter) 48px auto;right:var(--sc-gutter);left:auto;width:380px}
+  .rail__lead{width:400px}
+  .obj{width:max(340px,calc(50svh * 1290 / 1749));gap:14px}
+  .ritual__grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+  .ritual h2{grid-column:1/6;position:sticky;top:120px}
+  .steps{grid-column:7/13}
+  .steps li{grid-template-columns:64px minmax(0,1fr);padding:30px 0}
+  .steps h3{font-size:30px}
+  .boxact__grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+  .boxact figure{grid-column:6/13;grid-row:1}
+  .boxact .side{grid-column:1/5;grid-row:1;padding-bottom:40px}
+  .close__in{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+  .close .say{grid-column:1/6}
+  .close .plate{grid-column:7/12}
+}
+@media (max-width:899px){
+  .hero-title{z-index:4}
+}
+@media (prefers-reduced-motion:reduce){
+  .plane--plate,.plane--box,.leaves,.hero-title,.objlabel{transform:none!important}
+  .hero-title{opacity:1}
+  .tray{transition:none}
+  .room [data-sc-stage]{overflow:visible}
+  .room__flip{transform:none;direction:rtl;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+  .rail{transform:none!important}
+  .rail>*{transform:none;scroll-snap-align:center}
+}
+</style>
+</head>
+<body>
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<header class="bar" id="bar">
+<a class="bar__mark" href="#top" aria-label="Éclat de belleza, לראש העמוד">Éclat <i>de</i> belleza</a>
+<nav aria-label="אינדקס הריחות">
+<ol class="index" id="index"></ol>
+</nav>
+<button class="trayBtn" type="button" id="trayBtn" aria-controls="tray">התיבה שלך <b id="trayCount">0/2</b></button>
+</header>
+
+<main id="top">
+
+<!-- 1 · RECOGNITION: pin + layered planes -->
+<section class="hero" data-sc-act="pin" data-sc-span="1.7" aria-label="Éclat de belleza">
+<div data-sc-stage>
+<div class="geo plane plane--plate"><img src="../img/hero-plate.jpg" alt="" width="1316" height="1878"></div>
+<h1 class="hero-title">Éclat<br>de belleza<span>NATURAL BODY CARE</span></h1>
+<div class="geo plane plane--box"><img src="../img/hero-box.webp" alt="מארז Coconut &amp; Vanilla: חמאת גוף ופילינג גוף בקופסה שקופה עם קוקוס, מקלות וניל ופרחים לבנים" width="1316" height="1878"></div>
+<svg class="leaves" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="#7a4a3a">
+<path d="M-40 120 C 180 60, 360 90, 520 210 C 380 180, 220 170, 40 220 Z"/>
+<path d="M-20 260 C 200 220, 380 260, 520 360 C 360 330, 200 330, 20 380 Z"/>
+<path d="M60 40 C 220 -20, 380 -10, 500 60 C 360 50, 220 70, 90 120 Z"/>
+<path d="M980 760 C 1100 700, 1220 720, 1300 800 C 1200 790, 1100 800, 1000 840 Z"/>
+<path d="M900 860 C 1040 820, 1180 840, 1280 920 C 1160 900, 1040 910, 930 950 Z"/>
+</g>
+</svg>
+<div class="objlabel">
+<article class="label" aria-label="תווית: Coconut &amp; Vanilla">
+<span class="label__no">N°1 OF 5</span>
+<p class="label__name">Coconut &amp; Vanilla</p>
+<span class="label__he">קוקוס ווניל</span>
+<dl><dt>פילינג</dt><dd>250 ml</dd><dt>חמאה</dt><dd>200 g</dd><dt>נייר משי</dt><dd>שמנת</dd></dl>
+</article>
+</div>
+</div>
+</section>
+
+<!-- 2 · RANGE + PEAK: pan, the room recolours -->
+<section class="room" id="collection" data-sc-act="pan" data-sc-span="7" aria-label="האוסף">
+<div data-sc-stage>
+<div class="room__flip">
+<div class="rail" data-sc-pan="0.04" id="rail">
+<div class="rail__lead">
+<h2>חמישה ריחות. תיבה אחת.</h2>
+<p>כל ריח מגיע כפילינג וכחמאה. שימי בתיבה פילינג מריח אחד וחמאה מריח אחר, או את שניהם מאותו ריח.</p>
+</div>
+<!-- objects are injected from the data below so every label shares one schema -->
+<div class="rail__note">
+<p>התיבה שלך מחכה בסוף העמוד, עם תווית שנכתבה לפי הבחירה שלך.</p>
+<a class="go" href="#close">לתיבה שלי ←</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3 · METHOD: flow, authored calm -->
+<section class="ritual sc-section" id="ritual" data-sc-act="flow" aria-labelledby="rit-t">
+<div class="sc-wrap ritual__grid">
+<h2 id="rit-t" data-sc-in>שלושה רגעים, עור אחר.</h2>
+<ol class="steps" data-sc-in data-sc-stagger="90">
+<li><span class="n">i</span><h3>פילינג<small>Body Scrub</small></h3><p>במקלחת, על עור רטוב. סיבובים עדינים, במיוחד במרפקים, בברכיים ובעקבים.</p></li>
+<li><span class="n">ii</span><h3>שטיפה<small>Rinse</small></h3><p>מים פושרים, וטפיחה קלה במגבת. העור נשאר מעט לח.</p></li>
+<li><span class="n">iii</span><h3>חמאה<small>Body Butter</small></h3><p>שכבה דקה על העור הלח, עד שהיא נספגת. הריח נשאר איתך שעות.</p></li>
+</ol>
+</div>
+</section>
+
+<!-- 4 · PROOF OF OBJECT: reveal -->
+<section class="boxact sc-section" id="box" data-sc-act="flow" aria-labelledby="box-t">
+<div class="sc-wrap boxact__grid">
+<figure data-sc-reveal="up" data-sc-reveal-at="0.12 0.5"><img src="../img/lemon.jpg" srcset="../img/lemon-sm.jpg 645w, ../img/lemon.jpg 1290w" sizes="(min-width:900px) 54vw, 100vw" alt="מארז Lemon &amp; Mint פתוח: שתי צנצנות בקופסה שקופה עם פרוסות לימון ועלי נענע על נייר משי ירוק" loading="lazy" width="1290" height="1749"></figure>
+<div class="side" data-sc-in>
+<h2 id="box-t">ככה היא מגיעה.</h2>
+<article class="label" aria-label="תווית: המארז">
+<span class="label__no">THE BOX</span>
+<p class="label__name">Le coffret</p>
+<span class="label__he">המארז</span>
+<dl><dt>בפנים</dt><dd>פילינג 250 ml, חמאה 200 g</dd><dt>קופסה</dt><dd>שקופה, עם מכסה</dd><dt>נייר משי</dt><dd>בצבע הריח</dd><dt>מתאים</dt><dd>למתנה, או לעצמך</dd></dl>
+</article>
+</div>
+</div>
+</section>
+
+<!-- 5 · COMMITMENT: the inquiry plate, typeset as a label -->
+<section class="close" id="close" aria-labelledby="close-t">
+<div class="sc-wrap close__in">
+<div class="say" data-sc-in>
+<h2 id="close-t">התיבה שלך.</h2>
+<p class="lead">שלחי לנו את התווית בהודעה באינסטגרם, ונארוז לך אותה ביד.</p>
+</div>
+<div class="plate" data-sc-in>
+<article class="label" aria-live="polite">
+<span class="label__no">N°6 · YOUR BOX</span>
+<p class="label__name" id="plateName">Votre coffret</p>
+<span class="label__he" id="plateHe">התיבה שלך</span>
+<dl id="plateDl"><dt>פילינג</dt><dd class="plate__empty">עדיין לא נבחר</dd><dt>חמאה</dt><dd class="plate__empty">עדיין לא נבחרה</dd><dt>נייר משי</dt><dd class="plate__empty">לפי הבחירה</dd><dt>מחיר</dt><dd>[מחיר]</dd></dl>
+<div class="plate__send">
+<button class="go" type="button" id="send">שליחת התיבה באינסטגרם ←</button>
+<a class="put" href="#collection">לשנות בחירה</a>
+</div>
+<p class="plate__msg" id="sendMsg"></p>
+</article>
+</div>
+</div>
+<footer class="foot"><span>© 2026 Éclat de belleza · Natural Body Care</span><a href="https://www.instagram.com/eclat.de.belleza/" target="_blank" rel="noopener">@eclat.de.belleza</a></footer>
+</section>
+
+</main>
+
+<aside class="tray" id="tray" aria-label="התיבה שלך">
+<div class="tray__slots">
+<button class="slot" type="button" id="slotScrub" aria-label="פילינג: ריק"><span class="jar"></span><span>פילינג</span></button>
+<button class="slot" type="button" id="slotButter" aria-label="חמאה: ריק"><span class="jar"></span><span>חמאה</span></button>
+</div>
+<div class="tray__txt" aria-live="polite"><b id="trayTitle">התיבה ריקה</b><span id="trayLine">בחרי פילינג וחמאה</span></div>
+<a href="#close" id="trayGo" hidden>לתווית</a>
+</aside>
+
+<script src="scrollcraft.js"></script>
+<script>
+(function(){
+  var S=[
+    {id:'coconut',n:1,en:'Coconut & Vanilla',he:'קוקוס ווניל',tissue:'שמנת',notes:'קוקוס, מקלות וניל, פרחים לבנים',butter:'Coconut & Vanilla',lid:'#E8C8AE',fill:'#F1E3D2',scrubFill:'#E6D6C2',room:'#E9D6C4',img:'coconut'},
+    {id:'cherry',n:2,en:'Cherry & Vanilla',he:'דובדבן ווניל',tissue:'ורוד',notes:'דובדבנים, פרחים לבנים קטנים',butter:'Vanilla Coconut',lid:'#EBB2B8',fill:'#F6E2D6',scrubFill:'#E58C97',room:'#ECC4C2',img:'cherry'},
+    {id:'watermelon',n:3,en:'Watermelon',he:'אבטיח',tissue:'ורוד',notes:'פרוסות וקוביות אבטיח',butter:'Watermelon',lid:'#F1AFBA',fill:'#F7E4DA',scrubFill:'#EE7480',room:'#F0BEB7',img:'watermelon'},
+    {id:'lavender',n:4,en:'Lavender & Vanilla',he:'לבנדר ווניל',tissue:'סגול',notes:'לבנדר, פרחי וניל, מקלות וניל',butter:'Lavender & Vanilla',lid:'#C9B2DD',fill:'#F3E8E6',scrubFill:'#B394D0',room:'#DCCBE5',img:'lavender'},
+    {id:'lemon',n:5,en:'Lemon & Mint',he:'לימון ונענע',tissue:'ירוק לימון',notes:'פרוסות לימון, עלי נענע',butter:'Lemon & Mint',lid:'#BFD7A8',fill:'#F3EEDB',scrubFill:'#B7CF96',room:'#DDE5C6',img:'lemon'}
+  ];
+  var $=function(id){return document.getElementById(id);};
+  var esc=function(s){return s.replace(/&/g,'&amp;');};
+
+  /* objects + index, one schema */
+  var rail=$('rail'),note=rail.querySelector('.rail__note'),index=$('index');
+  S.forEach(function(s){
+    var a=document.createElement('article');a.className='obj';a.id='obj-'+s.id;
+    a.innerHTML='<figure data-sc-tilt="4"><img class="obj__img" src="../img/'+s.img+'-sm.jpg" srcset="../img/'+s.img+'-sm.jpg 645w, ../img/'+s.img+'.jpg 1290w" sizes="(min-width:900px) 34vw, 78vw" width="645" height="875" loading="lazy" alt="מארז '+esc(s.en)+': פילינג גוף וחמאת גוף בקופסה שקופה עם '+s.notes+'"></figure>'+
+      '<div class="label"><span class="label__no">N°'+s.n+' OF 5</span><p class="label__name">'+esc(s.en)+'</p><span class="label__he">'+s.he+'</span>'+
+      '<dl><dt>פילינג</dt><dd>250 ml · '+esc(s.en)+'</dd><dt>חמאה</dt><dd>200 g · '+esc(s.butter)+'</dd><dt>נייר משי</dt><dd>'+s.tissue+'</dd><dt class="lx">בתמונה</dt><dd class="lx">'+s.notes+'</dd><dt>מחיר</dt><dd>[מחיר]</dd></dl>'+
+      '<div class="label__acts"><button class="put" type="button" data-put="scrub" data-id="'+s.id+'" aria-pressed="false"><span class="jar" style="--lid:'+s.lid+';--fill:'+s.scrubFill+'"></span>פילינג לתיבה</button>'+
+      '<button class="put" type="button" data-put="butter" data-id="'+s.id+'" aria-pressed="false"><span class="jar" style="--lid:'+s.lid+';--fill:'+s.fill+'"></span>חמאה לתיבה</button></div></div>';
+    rail.insertBefore(a,note);
+    var li=document.createElement('li');
+    li.innerHTML='<a href="#obj-'+s.id+'" data-jump="'+s.id+'"><i style="background:'+s.lid+'"></i><b>'+esc(s.en.split(' & ')[0])+'</b></a>';
+    index.appendChild(li);
+  });
+
+  ScrollCraft.mount(document.body);
+
+  /* ----- ground drift through the room, and the index follows ----- */
+  var room=document.querySelector('.room'),stage=room.querySelector('[data-sc-stage]');
+  var hex=function(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16);});};
+  var cols=S.map(function(s){return hex(s.room);});
+  function objP(k){ /* the act progress at which object k is centred */
+    var o=$('obj-'+S[k].id),over=rail.scrollWidth-innerWidth;if(over<=0)return 0;
+    var x=o.offsetLeft+o.offsetWidth/2-innerWidth/2;return Math.max(0,Math.min(1,x/(over*(1+0.04))));
+  }
+  var marks=[];function measure(){marks=S.map(function(_,k){return objP(k);});}
+  var cur=-1,links=index.querySelectorAll('a');
+  function tick(){
+    var p=parseFloat(getComputedStyle(room).getPropertyValue('--sc-p'))||0,f=0;
+    for(var k=0;k<marks.length-1;k++){if(p>=marks[k]&&p<=marks[k+1]){f=k+(p-marks[k])/Math.max(1e-4,marks[k+1]-marks[k]);break;} if(p>marks[k+1])f=k+1;}
+    var a=Math.floor(f),b=Math.min(cols.length-1,a+1),t=f-a,c=cols[a].map(function(v,i){return Math.round(v+(cols[b][i]-v)*t);});
+    stage.style.setProperty('--room','rgb('+c.join(',')+')');
+    var near=Math.round(f),inRoom=room.getBoundingClientRect().top<innerHeight*.5&&room.getBoundingClientRect().bottom>innerHeight*.5;
+    var on=inRoom?near:-1;
+    if(on!==cur){cur=on;links.forEach(function(l,i){l.setAttribute('aria-current',i===on?'true':'false');});}
+    $('bar').classList.toggle('is-solid',scrollY>40);
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize',measure);document.fonts&&document.fonts.ready.then(measure);addEventListener('load',measure);measure();requestAnimationFrame(tick);
+
+  /* index jumps to the object inside the pinned rail */
+  index.addEventListener('click',function(e){
+    var a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();
+    var k=S.findIndex(function(s){return s.id===a.dataset.jump;});
+    var top=room.getBoundingClientRect().top+scrollY,span=room.offsetHeight-innerHeight;
+    scrollTo({top:top+marks[k]*span,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+
+  /* ----- signature: build your box ----- */
+  var box={scrub:null,butter:null};
+  function byId(id){return S.find(function(s){return s.id===id;});}
+  function render(){
+    document.querySelectorAll('[data-put]').forEach(function(b){b.setAttribute('aria-pressed',box[b.dataset.put]===b.dataset.id?'true':'false');});
+    var n=(box.scrub?1:0)+(box.butter?1:0);$('trayCount').textContent=n+'/2';
+    [['scrub','slotScrub','פילינג'],['butter','slotButter','חמאה']].forEach(function(r){
+      var s=box[r[0]]?byId(box[r[0]]):null,el=$(r[1]),j=el.querySelector('.jar');
+      el.classList.toggle('is-full',!!s);
+      j.style.setProperty('--lid',s?s.lid:'#ccc');j.style.setProperty('--fill',s?(r[0]==='scrub'?s.scrubFill:s.fill):'#eee');
+      el.setAttribute('aria-label',r[2]+': '+(s?s.en+', לחצי כדי להוציא':'ריק'));
+    });
+    var sc=box.scrub&&byId(box.scrub),bu=box.butter&&byId(box.butter);
+    $('trayTitle').textContent=n===0?'התיבה ריקה':n===1?'עוד אחד':'התיבה מוכנה';
+    $('trayLine').textContent=(sc?sc.he:'פילינג?')+' + '+(bu?bu.he:'חמאה?');
+    $('trayGo').hidden=n<2;
+    $('tray').classList.toggle('is-on',n>0||$('tray').dataset.open==='1');
+    /* the plate, typeset exactly like an object label */
+    var name=sc&&bu?(sc.id===bu.id?sc.en:sc.en.split(' & ')[0]+' × '+bu.en.split(' & ')[0]):'Votre coffret';
+    $('plateName').textContent=name;
+    $('plateHe').textContent=sc&&bu?(sc.id===bu.id?sc.he:sc.he+' עם '+bu.he):'התיבה שלך';
+    var tissue=sc&&bu?(sc.tissue===bu.tissue?sc.tissue:sc.tissue+' ו'+bu.tissue):null;
+    $('plateDl').innerHTML='<dt>פילינג</dt><dd'+(sc?'':' class="plate__empty"')+'>'+(sc?'250 ml · '+esc(sc.en):'עדיין לא נבחר')+'</dd>'+
+      '<dt>חמאה</dt><dd'+(bu?'':' class="plate__empty"')+'>'+(bu?'200 g · '+esc(bu.butter):'עדיין לא נבחרה')+'</dd>'+
+      '<dt>נייר משי</dt><dd'+(tissue?'':' class="plate__empty"')+'>'+(tissue||'לפי הבחירה')+'</dd><dt>מחיר</dt><dd>[מחיר]</dd>';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-put]');if(!b)return;
+    var k=b.dataset.put;box[k]=box[k]===b.dataset.id?null:b.dataset.id;render();
+  });
+  $('slotScrub').addEventListener('click',function(){box.scrub=null;render();});
+  $('slotButter').addEventListener('click',function(){box.butter=null;render();});
+  $('trayBtn').addEventListener('click',function(){var t=$('tray');t.dataset.open=t.dataset.open==='1'?'0':'1';render();if(t.dataset.open==='1')$('slotScrub').focus();});
+  $('send').addEventListener('click',function(){
+    var sc=box.scrub&&byId(box.scrub),bu=box.butter&&byId(box.butter),m=$('sendMsg');
+    if(!sc||!bu){m.textContent='בחרי קודם פילינג וחמאה מהאוסף.';return;}
+    var txt='שלום! אשמח להזמין תיבה:\nפילינג 250 ml: '+sc.en+'\nחמאה 200 g: '+bu.butter+'\nנייר משי: '+(sc.tissue===bu.tissue?sc.tissue:sc.tissue+' ו'+bu.tissue);
+    var done=function(){m.textContent='התווית הועתקה. הדביקי אותה בהודעה שנפתחה באינסטגרם.';};
+    (navigator.clipboard?navigator.clipboard.writeText(txt).then(done,function(){m.textContent=txt;}):Promise.resolve(m.textContent=txt));
+    window.open('https://ig.me/m/eclat.de.belleza','_blank','noopener');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
