@@ -38,6 +38,7 @@ a{color:inherit}
 .index a:hover,.index a[aria-current="true"]{background:color-mix(in oklab,var(--sc-ink) 9%,transparent)}
 .index i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
 .index b{font-family:var(--sc-font-display);font-weight:400;font-size:15px;direction:ltr}
+.bar__shop{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:5px}
 .trayBtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--sc-ink);color:var(--sc-accent-ink);font-size:14px;font-weight:600;border:0;cursor:pointer;white-space:nowrap}
 .trayBtn b{font-family:var(--sc-font-display);font-weight:500;font-size:16px;direction:ltr}
 
@@ -72,25 +73,24 @@ a{color:inherit}
 .jar::before{content:"";position:absolute;inset:0 6% 64% 6%;border-radius:3px 3px 1px 1px;background:var(--lid,#ccc);box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
 .jar::after{content:"";position:absolute;inset:38% 10% 0 10%;border-radius:2px 2px 6px 6px;background:var(--fill,#eee);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 
-/* ---------- 2 · COLLECTION: the room ---------- */
-.room [data-sc-stage]{background:var(--room,#E9D6C4);transition:background-color .2s linear;overflow:hidden}
-.room__flip{position:absolute;inset:0;transform:scaleX(-1);display:flex;align-items:center;justify-content:flex-start;direction:ltr}
-.rail{display:flex;align-items:center;gap:clamp(28px,4vw,72px);padding-inline:var(--sc-gutter);width:max-content}
-.rail>*{transform:scaleX(-1);direction:rtl}
-.rail__lead{width:min(78vw,440px);display:flex;flex-direction:column;gap:18px}
-.rail__lead h2{margin:0;font-family:var(--he-serif);font-weight:300;font-size:clamp(46px,6vw,96px);line-height:.96;letter-spacing:-.01em}
-.rail__lead p{margin:0;font-size:17px;line-height:1.7;color:var(--sc-ink-soft);max-width:34ch}
-.obj{display:flex;flex-direction:column;gap:10px;width:max(250px,calc(38svh * 1290 / 1749))}
-.obj figure{margin:0;position:relative}
-.obj__img{width:100%;height:auto;aspect-ratio:1290/1749;object-fit:cover;box-shadow:var(--sc-e3)}
-.obj .label{max-width:none;padding:14px 16px 12px}
-.obj .label__name{font-size:26px}
-.obj .label .lx{display:none}
-.obj .label dl{grid-template-columns:auto 1fr;font-size:13px;gap:4px 12px;margin-top:10px;padding-top:10px}
-.rail__note{width:min(70vw,360px);display:flex;flex-direction:column;gap:14px}
-.rail__note p{margin:0;font-family:var(--he-serif);font-size:clamp(26px,2.6vw,38px);line-height:1.2;font-weight:300}
-.rail__note a{align-self:flex-start}
-.go{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;background:var(--sc-ink);color:var(--sc-accent-ink);text-decoration:none;font-weight:600;font-size:15px}
+/* ---------- 2 · COLLECTION: a plain product grid ---------- */
+.shop{background:#F4E7DD;color:var(--sc-ink);scroll-margin-top:60px}
+.shop__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:40px}
+.shop__head h2{margin:0;font-family:var(--he-serif);font-weight:300;font-size:clamp(42px,5.4vw,84px);line-height:.98;letter-spacing:-.01em}
+.shop__head p{margin:0;font-size:17px;line-height:1.7;color:var(--sc-ink-soft);max-width:44ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 24px}
+.obj{display:flex;flex-direction:column;background:var(--tint);scroll-margin-top:90px;transition:box-shadow .5s var(--sc-ease-out),transform .5s var(--sc-ease-out)}
+.obj:hover{box-shadow:var(--sc-e3);transform:translateY(-3px)}
+.obj figure{margin:0;overflow:hidden}
+.obj__img{width:100%;height:auto;aspect-ratio:1290/1749;object-fit:cover;transition:transform 1.4s var(--sc-ease-out)}
+.obj:hover .obj__img{transform:scale(1.035)}
+.obj .label{max-width:none;flex:1;display:flex;flex-direction:column;box-shadow:none;background:color-mix(in oklab,#FBF5EF 88%,var(--tint))}
+.obj .label__name{font-size:28px}
+.obj .label dl{font-size:13.5px;gap:5px 12px}
+.obj .label__acts{margin-top:auto;padding-top:14px}
+.shop__note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:40px;padding:22px 24px;background:color-mix(in oklab,var(--sc-ink) 6%,transparent)}
+.shop__note p{margin:0;font-family:var(--he-serif);font-size:clamp(20px,2vw,26px);font-weight:300}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;background:var(--sc-ink);color:var(--sc-accent-ink);text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer}
 
 /* ---------- the tray (signature) ---------- */
 .tray{position:fixed;z-index:55;left:var(--sc-gutter);bottom:18px;display:flex;align-items:center;gap:14px;padding:10px 14px 10px 18px;background:#FBF5EF;color:var(--sc-ink);box-shadow:var(--sc-e3);border-radius:4px;transform:translateY(calc(100% + 30px));transition:transform .7s var(--sc-ease-drawer)}
@@ -139,17 +139,15 @@ a{color:inherit}
 
 /* ---------- desktop ---------- */
 @media (min-width:900px){
-  .obj .label .lx{display:block}
   .bar{height:72px}
   .index{display:flex}
+  .bar__shop{display:none}
   .geo{inset:0 auto 0 0;width:54vw;height:100%}
   .plane--plate{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 22%),linear-gradient(0deg,transparent 0,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,transparent 0,#000 22%),linear-gradient(0deg,transparent 0,#000 12%);mask-composite:intersect}
   .plane img{object-position:50% 50%}
   .hero-title{top:auto;bottom:40%;inset-inline:auto;right:var(--sc-gutter);left:auto;width:auto;text-align:left;font-size:clamp(96px,10vw,190px);transform:translate3d(calc(var(--sc-p,0) * 40px),calc(var(--sc-p,0) * -40px),0)}
   .hero-title span{font-size:.18em;margin-top:.9em}
   .objlabel{inset:auto var(--sc-gutter) 48px auto;right:var(--sc-gutter);left:auto;width:380px}
-  .rail__lead{width:400px}
-  .obj{width:max(340px,calc(50svh * 1290 / 1749));gap:14px}
   .ritual__grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
   .ritual h2{grid-column:1/6;position:sticky;top:120px}
   .steps{grid-column:7/13}
@@ -169,10 +167,6 @@ a{color:inherit}
   .plane--plate,.plane--box,.leaves,.hero-title,.objlabel{transform:none!important}
   .hero-title{opacity:1}
   .tray{transition:none}
-  .room [data-sc-stage]{overflow:visible}
-  .room__flip{transform:none;direction:rtl;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
-  .rail{transform:none!important}
-  .rail>*{transform:none;scroll-snap-align:center}
 }
 </style>
 </head>
@@ -184,6 +178,7 @@ a{color:inherit}
 <a class="bar__mark" href="#top" aria-label="Éclat de belleza, לראש העמוד">Éclat <i>de</i> belleza</a>
 <nav aria-label="אינדקס הריחות">
 <ol class="index" id="index"></ol>
+<a class="bar__shop" href="#collection">המוצרים</a>
 </nav>
 <button class="trayBtn" type="button" id="trayBtn" aria-controls="tray">התיבה שלך <b id="trayCount">0/2</b></button>
 </header>
@@ -211,26 +206,23 @@ a{color:inherit}
 <p class="label__name">Coconut &amp; Vanilla</p>
 <span class="label__he">קוקוס ווניל</span>
 <dl><dt>פילינג</dt><dd>250 ml</dd><dt>חמאה</dt><dd>200 g</dd><dt>נייר משי</dt><dd>שמנת</dd></dl>
+<div class="label__acts"><a class="go" href="#collection">לכל המוצרים</a></div>
 </article>
 </div>
 </div>
 </section>
 
-<!-- 2 · RANGE + PEAK: pan, the room recolours -->
-<section class="room" id="collection" data-sc-act="pan" data-sc-span="7" aria-label="האוסף">
-<div data-sc-stage>
-<div class="room__flip">
-<div class="rail" data-sc-pan="0.04" id="rail">
-<div class="rail__lead">
-<h2>חמישה ריחות. תיבה אחת.</h2>
-<p>כל ריח מגיע כפילינג וכחמאה. שימי בתיבה פילינג מריח אחד וחמאה מריח אחר, או את שניהם מאותו ריח.</p>
+<!-- 2 · RANGE: the products, as a plain grid -->
+<section class="shop sc-section" id="collection" data-sc-act="flow" aria-labelledby="shop-t">
+<div class="sc-wrap">
+<div class="shop__head" data-sc-in>
+<h2 id="shop-t">המוצרים</h2>
+<p>חמישה ריחות. כל ריח מגיע כפילינג גוף וכחמאת גוף. אפשר לשים בתיבה פילינג מריח אחד וחמאה מריח אחר.</p>
 </div>
-<!-- objects are injected from the data below so every label shares one schema -->
-<div class="rail__note">
-<p>התיבה שלך מחכה בסוף העמוד, עם תווית שנכתבה לפי הבחירה שלך.</p>
+<div class="grid" id="grid" data-sc-in data-sc-stagger="70"></div>
+<div class="shop__note" data-sc-in>
+<p>התיבה שלך מחכה בסוף העמוד, עם תווית לפי הבחירה שלך.</p>
 <a class="go" href="#close">לתיבה שלי ←</a>
-</div>
-</div>
 </div>
 </div>
 </section>
@@ -312,15 +304,15 @@ a{color:inherit}
   var esc=function(s){return s.replace(/&/g,'&amp;');};
 
   /* objects + index, one schema */
-  var rail=$('rail'),note=rail.querySelector('.rail__note'),index=$('index');
+  var grid=$('grid'),index=$('index');
   S.forEach(function(s){
-    var a=document.createElement('article');a.className='obj';a.id='obj-'+s.id;
-    a.innerHTML='<figure data-sc-tilt="4"><img class="obj__img" src="../img/'+s.img+'-sm.jpg" srcset="../img/'+s.img+'-sm.jpg 645w, ../img/'+s.img+'.jpg 1290w" sizes="(min-width:900px) 34vw, 78vw" width="645" height="875" loading="lazy" alt="מארז '+esc(s.en)+': פילינג גוף וחמאת גוף בקופסה שקופה עם '+s.notes+'"></figure>'+
+    var a=document.createElement('article');a.className='obj';a.id='obj-'+s.id;a.style.setProperty('--tint',s.room);
+    a.innerHTML='<figure><img class="obj__img" src="../img/'+s.img+'-sm.jpg" srcset="../img/'+s.img+'-sm.jpg 645w, ../img/'+s.img+'.jpg 1290w" sizes="(min-width:1100px) 30vw, (min-width:700px) 46vw, 100vw" width="645" height="875" loading="lazy" alt="מארז '+esc(s.en)+': פילינג גוף וחמאת גוף בקופסה שקופה עם '+s.notes+'"></figure>'+
       '<div class="label"><span class="label__no">N°'+s.n+' OF 5</span><p class="label__name">'+esc(s.en)+'</p><span class="label__he">'+s.he+'</span>'+
       '<dl><dt>פילינג</dt><dd>250 ml · '+esc(s.en)+'</dd><dt>חמאה</dt><dd>200 g · '+esc(s.butter)+'</dd><dt>נייר משי</dt><dd>'+s.tissue+'</dd><dt class="lx">בתמונה</dt><dd class="lx">'+s.notes+'</dd><dt>מחיר</dt><dd>[מחיר]</dd></dl>'+
       '<div class="label__acts"><button class="put" type="button" data-put="scrub" data-id="'+s.id+'" aria-pressed="false"><span class="jar" style="--lid:'+s.lid+';--fill:'+s.scrubFill+'"></span>פילינג לתיבה</button>'+
       '<button class="put" type="button" data-put="butter" data-id="'+s.id+'" aria-pressed="false"><span class="jar" style="--lid:'+s.lid+';--fill:'+s.fill+'"></span>חמאה לתיבה</button></div></div>';
-    rail.insertBefore(a,note);
+    grid.appendChild(a);
     var li=document.createElement('li');
     li.innerHTML='<a href="#obj-'+s.id+'" data-jump="'+s.id+'"><i style="background:'+s.lid+'"></i><b>'+esc(s.en.split(' & ')[0])+'</b></a>';
     index.appendChild(li);
@@ -328,36 +320,13 @@ a{color:inherit}
 
   ScrollCraft.mount(document.body);
 
-  /* ----- ground drift through the room, and the index follows ----- */
-  var room=document.querySelector('.room'),stage=room.querySelector('[data-sc-stage]');
-  var hex=function(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16);});};
-  var cols=S.map(function(s){return hex(s.room);});
-  function objP(k){ /* the act progress at which object k is centred */
-    var o=$('obj-'+S[k].id),over=rail.scrollWidth-innerWidth;if(over<=0)return 0;
-    var x=o.offsetLeft+o.offsetWidth/2-innerWidth/2;return Math.max(0,Math.min(1,x/(over*(1+0.04))));
+  /* the index marks the product in view; links are plain anchors */
+  var links=index.querySelectorAll('a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id.replace('obj-','');links.forEach(function(l){l.setAttribute('aria-current',l.dataset.jump===id?'true':'false');});}});},{rootMargin:'-45% 0px -45% 0px'});
+    S.forEach(function(s){io.observe($('obj-'+s.id));});
   }
-  var marks=[];function measure(){marks=S.map(function(_,k){return objP(k);});}
-  var cur=-1,links=index.querySelectorAll('a');
-  function tick(){
-    var p=parseFloat(getComputedStyle(room).getPropertyValue('--sc-p'))||0,f=0;
-    for(var k=0;k<marks.length-1;k++){if(p>=marks[k]&&p<=marks[k+1]){f=k+(p-marks[k])/Math.max(1e-4,marks[k+1]-marks[k]);break;} if(p>marks[k+1])f=k+1;}
-    var a=Math.floor(f),b=Math.min(cols.length-1,a+1),t=f-a,c=cols[a].map(function(v,i){return Math.round(v+(cols[b][i]-v)*t);});
-    stage.style.setProperty('--room','rgb('+c.join(',')+')');
-    var near=Math.round(f),inRoom=room.getBoundingClientRect().top<innerHeight*.5&&room.getBoundingClientRect().bottom>innerHeight*.5;
-    var on=inRoom?near:-1;
-    if(on!==cur){cur=on;links.forEach(function(l,i){l.setAttribute('aria-current',i===on?'true':'false');});}
-    $('bar').classList.toggle('is-solid',scrollY>40);
-    requestAnimationFrame(tick);
-  }
-  addEventListener('resize',measure);document.fonts&&document.fonts.ready.then(measure);addEventListener('load',measure);measure();requestAnimationFrame(tick);
-
-  /* index jumps to the object inside the pinned rail */
-  index.addEventListener('click',function(e){
-    var a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();
-    var k=S.findIndex(function(s){return s.id===a.dataset.jump;});
-    var top=room.getBoundingClientRect().top+scrollY,span=room.offsetHeight-innerHeight;
-    scrollTo({top:top+marks[k]*span,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  });
+  addEventListener('scroll',function(){$('bar').classList.toggle('is-solid',scrollY>40);},{passive:true});
 
   /* ----- signature: build your box ----- */
   var box={scrub:null,butter:null};
